@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin - Le Plat Béjaïa</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 text-gray-900">
+  <main class="max-w-6xl mx-auto p-6 space-y-6">
+    <div class="flex items-center justify-between">
+      <h1 class="text-3xl font-bold">Dashboard Admin</h1>
+      <div class="flex items-center gap-2">
+        <button id="loginBtn" class="px-4 py-2 rounded border border-gray-300 bg-white">Connexion</button>
+        <button id="logoutBtn" class="px-4 py-2 rounded bg-gray-900 text-white">Déconnexion</button>
+      </div>
+    </div>
+    <section class="grid grid-cols-2 md:grid-cols-4 gap-4" id="stats"></section>
+
+    <section class="bg-white rounded-xl p-4 shadow">
+      <h2 class="text-xl font-semibold mb-3">Créer un utilisateur</h2>
+      <form id="createUserForm" class="grid md:grid-cols-6 gap-2">
+        <input class="border rounded p-2" name="name" placeholder="Nom" required />
+        <input class="border rounded p-2" name="email" placeholder="Email" type="email" required />
+        <input class="border rounded p-2" name="phone" placeholder="Téléphone" />
+        <input class="border rounded p-2" name="password" placeholder="Mot de passe" required />
+        <select class="border rounded p-2" name="role" required>
+          <option value="client">client</option>
+          <option value="restaurateur">restaurateur</option>
+          <option value="admin">admin</option>
+        </select>
+        <select class="border rounded p-2" name="restaurantId" id="userRestaurantSelect">
+          <option value="">restaurant_id (si restaurateur)</option>
+        </select>
+        <button type="button" id="refreshRestaurantIdsBtn" class="border rounded p-2 bg-gray-100">Actualiser IDs</button>
+        <p id="restaurantIdsHint" class="md:col-span-6 text-sm text-gray-500"></p>
+        <button class="md:col-span-6 px-4 py-2 rounded bg-orange-600 text-white">Ajouter utilisateur</button>
+      </form>
+    </section>
+
+    <section class="bg-white rounded-xl p-4 shadow">
+      <h2 class="text-xl font-semibold mb-3">Créer un restaurant</h2>
+      <form id="createRestaurantForm" class="grid md:grid-cols-4 gap-2">
+        <input class="border rounded p-2" name="name" placeholder="Nom restaurant" required />
+        <input class="border rounded p-2" name="category" placeholder="Catégorie" />
+        <input class="border rounded p-2" name="delivery_fee" placeholder="Frais livraison" type="number" step="0.01" />
+        <input class="border rounded p-2" name="image_url" id="restaurantImageUrl" placeholder="URL image (ou utilisez le chargement ci-dessous)" />
+        <div class="md:col-span-4 grid md:grid-cols-[1fr_auto] gap-2 items-start border rounded p-3 bg-gray-50">
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1" for="restaurantImageFile">Charger une photo (JPG, PNG, WebP - max 2 Mo)</label>
+            <input type="file" id="restaurantImageFile" accept="image/jpeg,image/png,image/webp" class="block w-full text-sm" />
+            <p id="restaurantImageError" class="text-red-600 text-sm mt-1"></p>
+            <p class="text-xs text-gray-500 mt-1">L'image sera redimensionnée automatiquement et remplira le champ « URL image ». Vous pouvez aussi coller une URL directement.</p>
+          </div>
+          <div>
+            <p class="text-sm text-gray-600 mb-1">Aperçu</p>
+            <img id="restaurantImagePreview" class="hidden w-32 h-32 object-cover rounded border" alt="Aperçu" />
+          </div>
+        </div>
+        <textarea class="border rounded p-2 md:col-span-4" name="description" placeholder="Description"></textarea>
+        <button class="md:col-span-4 px-4 py-2 rounded bg-orange-600 text-white">Ajouter restaurant</button>
+      </form>
+    </section>
+
+    <section class="bg-white rounded-xl p-4 shadow">
+      <h2 class="text-xl font-semibold mb-3">Commandes</h2>
+      <div id="orders" class="space-y-2"></div>
+    </section>
+
+    <section class="bg-white rounded-xl p-4 shadow">
+      <h2 class="text-xl font-semibold mb-3">Restaurants</h2>
+      <div id="restaurants" class="space-y-2"></div>
+    </section>
+
+    <section class="bg-white rounded-xl p-4 shadow">
+      <h2 class="text-xl font-semibold mb-3">Utilisateurs</h2>
+      <div id="users" class="space-y-2"></div>
+    </section>
+  </main>
+
+  <script src="../js/route_guard.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/image_upload.js"></script>
+  <script src="../js/admin.js"></script>
+</body>
+</html>

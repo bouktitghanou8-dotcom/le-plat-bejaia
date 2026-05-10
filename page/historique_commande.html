@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+
+<html lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Be+Vietnam+Pro:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "error-container": "#ffdad6",
+                    "on-tertiary-fixed-variant": "#00497b",
+                    "on-tertiary-fixed": "#001d35",
+                    "surface-bright": "#fff8f6",
+                    "outline-variant": "#e2bfb0",
+                    "secondary-container": "#db313f",
+                    "background": "#fff8f6",
+                    "inverse-on-surface": "#ffede6",
+                    "secondary": "#b7102a",
+                    "surface-container-highest": "#f8ddd2",
+                    "on-tertiary-container": "#003357",
+                    "primary-fixed": "#ffdbcc",
+                    "error": "#ba1a1a",
+                    "inverse-surface": "#3d2d26",
+                    "outline": "#8e7164",
+                    "surface-tint": "#a04100",
+                    "primary-container": "#ff6b00",
+                    "on-secondary-container": "#fffbff",
+                    "tertiary-fixed": "#d0e4ff",
+                    "surface": "#fff8f6",
+                    "surface-container-high": "#fee3d8",
+                    "inverse-primary": "#ffb693",
+                    "on-background": "#261812",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container-low": "#fff1eb",
+                    "tertiary-container": "#059eff",
+                    "primary": "#a04100",
+                    "secondary-fixed-dim": "#ffb3b1",
+                    "on-surface-variant": "#5a4136",
+                    "tertiary-fixed-dim": "#9ccaff",
+                    "on-error": "#ffffff",
+                    "on-surface": "#261812",
+                    "tertiary": "#0062a1",
+                    "secondary-fixed": "#ffdad8",
+                    "on-secondary": "#ffffff",
+                    "on-primary-fixed": "#351000",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-fixed-variant": "#92001c",
+                    "on-error-container": "#93000a",
+                    "surface-container": "#ffeae1",
+                    "on-primary": "#ffffff",
+                    "surface-dim": "#efd5ca",
+                    "on-secondary-fixed": "#410007",
+                    "primary-fixed-dim": "#ffb693",
+                    "on-primary-fixed-variant": "#7a3000",
+                    "on-primary-container": "#572000",
+                    "surface-variant": "#f8ddd2"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "md": "16px",
+                    "lg": "24px",
+                    "unit": "4px",
+                    "xs": "4px",
+                    "sm": "8px",
+                    "xl": "48px",
+                    "container-max": "1280px",
+                    "gutter": "24px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "label-sm": ["Be Vietnam Pro"],
+                    "body-md": ["Be Vietnam Pro"],
+                    "body-lg": ["Be Vietnam Pro"],
+                    "headline-lg": ["Plus Jakarta Sans"],
+                    "headline-xl": ["Plus Jakarta Sans"],
+                    "label-bold": ["Be Vietnam Pro"]
+            },
+            "fontSize": {
+                    "headline-md": ["24px", {"lineHeight": "1.4", "fontWeight": "700"}],
+                    "label-sm": ["12px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                    "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.3", "fontWeight": "700"}],
+                    "headline-xl": ["40px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "label-bold": ["14px", {"lineHeight": "1.2", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .backdrop-glass {
+            backdrop-filter: blur(12px);
+            background-color: rgba(255, 255, 255, 0.7);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md">
+<!-- TopNavBar -->
+<header class="bg-white/80 dark:bg-gray-900/80 backdrop-blur-md fixed top-0 w-full z-50 border-b border-gray-100 dark:border-gray-800 shadow-sm">
+<div class="flex justify-between items-center px-6 py-4 max-w-7xl mx-auto">
+<div class="text-2xl font-black italic text-orange-600 dark:text-orange-500 tracking-tighter">
+                Le Plat Béjaïa
+            </div>
+<nav class="hidden md:flex items-center space-x-8 font-plus-jakarta text-sm font-semibold">
+<a class="text-gray-600 dark:text-gray-400 hover:text-orange-500 transition-colors" href="#">Explorer</a>
+<a class="text-orange-600 dark:text-orange-500 border-b-2 border-orange-600 pb-1" href="#">Commandes</a>
+</nav>
+<div class="flex items-center space-x-4">
+<button class="p-2 hover:bg-gray-50 dark:hover:bg-gray-800 rounded-lg transition-all active:scale-95 duration-200">
+<span class="material-symbols-outlined text-gray-600">shopping_cart</span>
+</button>
+<button class="p-2 hover:bg-gray-50 dark:hover:bg-gray-800 rounded-lg transition-all active:scale-95 duration-200">
+<span class="material-symbols-outlined text-gray-600">person</span>
+</button>
+</div>
+</div>
+</header>
+<main class="pt-24 pb-12 max-w-7xl mx-auto px-6">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Left Column: Status & Map -->
+<div class="lg:col-span-8 space-y-lg">
+<!-- Status Card -->
+<div class="bg-surface-container-lowest rounded-xl p-lg shadow-[0_4px_20px_0_rgba(160,65,0,0.05)] border border-outline-variant/20">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-md mb-xl">
+<div>
+<span class="text-primary font-label-bold uppercase tracking-wider mb-2 block">Statut de la livraison</span>
+<h1 class="font-headline-lg text-on-surface">En préparation</h1>
+</div>
+<div class="bg-primary-container/10 px-6 py-4 rounded-xl border border-primary-container/20">
+<p class="text-on-primary-container font-label-sm uppercase mb-1">Arrivée estimée</p>
+<p class="text-headline-md text-primary-container">12:45</p>
+</div>
+</div>
+<!-- Progress Bar (The Delivery Tracker logic) -->
+<div class="relative pt-8 pb-4">
+<div class="absolute top-[44px] left-0 w-full h-1 bg-surface-container-highest rounded-full">
+<div class="h-full bg-primary-container w-2/3 rounded-full relative">
+<div class="absolute -right-1 -top-1 w-3 h-3 bg-primary-container rounded-full ring-4 ring-primary-container/20"></div>
+</div>
+</div>
+<div class="relative flex justify-between">
+<div class="flex flex-col items-center text-center">
+<div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center mb-sm z-10">
+<span class="material-symbols-outlined text-white text-sm" data-weight="fill">check</span>
+</div>
+<span class="font-label-bold text-on-surface text-xs md:text-sm">Confirmée</span>
+</div>
+<div class="flex flex-col items-center text-center">
+<div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center mb-sm z-10 ring-8 ring-background">
+<span class="material-symbols-outlined text-white text-sm">restaurant_menu</span>
+</div>
+<span class="font-label-bold text-on-surface text-xs md:text-sm">En préparation</span>
+</div>
+<div class="flex flex-col items-center text-center">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center mb-sm z-10 ring-8 ring-background">
+<span class="material-symbols-outlined text-on-surface-variant text-sm">local_shipping</span>
+</div>
+<span class="font-label-sm text-on-surface-variant text-xs md:text-sm">Livrée</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Map Component -->
+<div class="relative h-[400px] rounded-xl overflow-hidden shadow-Level-1 border border-outline-variant/20">
+<img class="w-full h-full object-cover grayscale-[0.2] contrast-[0.9]" data-alt="A detailed digital map interface displaying the coastal city of Béjaïa with its winding mountain roads and Mediterranean shoreline. A vibrant orange line traces the delivery route from a central restaurant district to a residential neighborhood near the port. Minimalist map markers indicating the courier's location and the final destination are clearly visible. The lighting is bright and clear, matching a warm daylight atmosphere with a clean, professional aesthetic." data-location="Béjaïa" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBxqWgqt4hMxyccP8y7cegX6dftZNbMavIGoXFkiyAkdhGkKZ99XuC5m0f_LJUgfBeqpuF5n9QDWnpe2xuCyrU19k4f2sNnWSjXOV6IkUAJaJqpPbBNEDDp0hpBBPrzvj_VKUf5r8ZlsvIo5Y7u51ofBhJWhCQi97wZRqQa5uoFoyARkaPs-LFsZMDiuIIfyPHi6Z-fFoZ29NIVW_CfBXNN7EjVWJuKyCPw_9mVyYeWs0EQ2v8hCPraryeh4DuhrDHwNnN0OvBRZA"/>
+<!-- Floating Map Overlay -->
+<div class="absolute bottom-md left-md right-md">
+<div class="backdrop-glass p-md rounded-lg flex items-center gap-md border border-white/40 shadow-lg">
+<div class="w-12 h-12 rounded-full overflow-hidden border-2 border-primary-container">
+<img class="w-full h-full object-cover" data-alt="A professional portrait of a delivery courier wearing a branded orange polo shirt and a friendly smile. The background is softly blurred, showing a modern delivery bike and a sunlit street in Béjaïa. The lighting is warm and welcoming, emphasizing a high-quality service experience with a focus on local hospitality." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAvh6pREoS26beDHVBflukG5W32eTxXZXKqWoQC3wDUvtNVg7xRts5PmH0PDX6LMekIeoRKXYoCNRbpL0k7IB3AJ5tZ77f3NH6thZs0N2L4h9ve4PYp6nZyehlCQqfOug2y-BxvHDcurFI78YwhA0J0NxlIu57cbqoG12bhYlIBCUh4101430Xh1Kr7Z5iAiQLkMgazaf6apo6TNX9jDV41MwLcKHEkg0JDX0Q_apmUVmtfpAT59IpAwtmPGVUTq9hT_wQ9j-ZS0g"/>
+</div>
+<div>
+<p class="font-label-bold text-on-surface">Walid</p>
+<p class="text-xs text-on-surface-variant">Votre livreur est en route</p>
+</div>
+<button class="ml-auto bg-primary-container text-white p-2 rounded-full hover:bg-primary transition-colors">
+<span class="material-symbols-outlined">call</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Order Summary -->
+<div class="lg:col-span-4 space-y-lg">
+<div class="bg-surface-container-lowest rounded-xl p-lg border border-outline-variant/10 shadow-[0_4px_20px_0_rgba(160,65,0,0.03)] sticky top-28">
+<div class="flex items-center gap-md mb-lg">
+<div class="w-16 h-16 rounded-lg overflow-hidden shrink-0">
+<img class="w-full h-full object-cover" data-alt="A high-end restaurant interior in Béjaïa with elegant wooden tables and Mediterranean-inspired decor. The atmosphere is warm and inviting, illuminated by soft ambient lighting that highlights the textures of fresh gourmet dishes being prepared. The visual style is modern yet rooted in local culinary tradition, using a sophisticated color palette of whites and warm earth tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDJHbLUrgXVky-jNSPtH-il30atkLvaUIVdzt4wSh2OUUxF8sub63mlYJnAxIKujgJZ8PYFkEbSWDgYgzWdw_UOqUzPYmJtu9XQ8vdW_B5KsCjJsdfmRugywT2qW0cAwdCtFVfERvHNJ4at_4I-wJyZFEfFF-HoLlX3VqDJVa9_6LwxkWoDNFidQJBsWK-hqMl1kZ7Az3ST9pK7RpioFsvQxtfSKSM2EZfGMdcDY2NzSReDRcp5joSwnDM_sU5JaVnkhzoioyJlIg"/>
+</div>
+<div>
+<h2 class="font-headline-md text-on-surface">Gourmet Béjaïa</h2>
+<p class="text-label-sm text-on-surface-variant">Commande #BJ-8829</p>
+</div>
+</div>
+<div class="space-y-md border-y border-outline-variant/20 py-md mb-md">
+<div class="flex justify-between items-center">
+<span class="text-on-surface-variant"><span class="font-label-bold text-primary mr-2">1x</span> Couscous Royal</span>
+<span class="font-label-bold text-on-surface">1,200 DA</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-on-surface-variant"><span class="font-label-bold text-primary mr-2">2x</span> Bourek Crevettes</span>
+<span class="font-label-bold text-on-surface">400 DA</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-on-surface-variant"><span class="font-label-bold text-primary mr-2">1x</span> Selecto 1.5L</span>
+<span class="font-label-bold text-on-surface">150 DA</span>
+</div>
+</div>
+<div class="space-y-sm mb-lg">
+<div class="flex justify-between text-on-surface-variant text-sm">
+<span>Sous-total</span>
+<span>1,750 DA</span>
+</div>
+<div class="flex justify-between text-on-surface-variant text-sm">
+<span>Frais de livraison</span>
+<span>150 DA</span>
+</div>
+<div class="flex justify-between text-on-surface font-headline-md pt-md">
+<span>Total</span>
+<span class="text-primary">1,900 DA</span>
+</div>
+</div>
+<!-- Cancel Button - Status is 'En préparation', so button should be disabled as per logic 'active only if status is Confirmée' -->
+<button class="w-full py-4 rounded-lg font-label-bold transition-all border-2 border-error text-error hover:bg-error-container mb-md active:scale-95">
+                        Annuler la commande
+                    </button>
+<p class="text-center text-xs text-on-surface-variant px-md">
+                        Vous pouvez annuler si la commande n'est pas encore livrée.
+                    </p><div class="mt-6 pt-6 border-t border-outline-variant/20">
+<button class="w-full py-4 rounded-lg font-label-bold transition-all border-2 border-primary text-primary hover:bg-orange-50 mb-2 active:scale-95">
+        Laisser un avis
+    </button>
+<p class="text-center text-xs text-on-surface-variant px-md">
+        Laissez un avis sur votre expérience.
+    </p>
+</div>
+</div>
+<!-- Support Card -->
+<div class="bg-secondary-fixed text-on-secondary-fixed p-lg rounded-xl flex items-center gap-md">
+<span class="material-symbols-outlined text-primary-container text-4xl">contact_support</span>
+<div>
+<p class="font-label-bold">Besoin d'aide ?</p>
+<p class="text-sm opacity-80">Notre équipe est là pour vous 24/7</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-gray-50 dark:bg-gray-900 w-full py-12 px-6 border-t mt-24 border-gray-200 dark:border-gray-800">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-8 max-w-7xl mx-auto">
+<div class="col-span-1 md:col-span-1">
+<div class="font-black text-xl text-gray-900 dark:text-white mb-4">Le Plat Béjaïa</div>
+<p class="font-plus-jakarta text-xs text-gray-500 dark:text-gray-400 leading-relaxed">
+                    © 2024 Le Plat Béjaïa. La saveur locale livrée chez vous.
+                </p>
+</div>
+<div>
+<h4 class="font-label-bold text-on-surface mb-4">Entreprise</h4>
+<ul class="space-y-2 font-plus-jakarta text-xs">
+<li><a class="text-gray-500 hover:text-orange-500 underline decoration-orange-500/30 underline-offset-4 transition-all" href="#">À propos</a></li>
+<li><a class="text-gray-500 hover:text-orange-500 underline decoration-orange-500/30 underline-offset-4 transition-all" href="#">Devenir Partenaire</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-label-bold text-on-surface mb-4">Support</h4>
+<ul class="space-y-2 font-plus-jakarta text-xs">
+<li><a class="text-gray-500 hover:text-orange-500 underline decoration-orange-500/30 underline-offset-4 transition-all" href="#">Centre d'aide</a></li>
+<li><a class="text-gray-500 hover:text-orange-500 underline decoration-orange-500/30 underline-offset-4 transition-all" href="#">Confidentialité</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-label-bold text-on-surface mb-4">Légal</h4>
+<ul class="space-y-2 font-plus-jakarta text-xs">
+<li><a class="text-gray-500 hover:text-orange-500 underline decoration-orange-500/30 underline-offset-4 transition-all" href="#">Conditions Générales</a></li>
+</ul>
+</div>
+</div>
+</footer>
+<script src="../js/route_guard.js"></script>
+<script src="../js/acc.js"></script>
+</body></html>

@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Be+Vietnam+Pro:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "error-container": "#ffdad6",
+                    "on-tertiary-fixed-variant": "#00497b",
+                    "on-tertiary-fixed": "#001d35",
+                    "surface-bright": "#fff8f6",
+                    "outline-variant": "#e2bfb0",
+                    "secondary-container": "#db313f",
+                    "background": "#fff8f6",
+                    "inverse-on-surface": "#ffede6",
+                    "secondary": "#b7102a",
+                    "surface-container-highest": "#f8ddd2",
+                    "on-tertiary-container": "#003357",
+                    "primary-fixed": "#ffdbcc",
+                    "error": "#ba1a1a",
+                    "inverse-surface": "#3d2d26",
+                    "outline": "#8e7164",
+                    "surface-tint": "#a04100",
+                    "primary-container": "#ff6b00",
+                    "on-secondary-container": "#fffbff",
+                    "tertiary-fixed": "#d0e4ff",
+                    "surface": "#fff8f6",
+                    "surface-container-high": "#fee3d8",
+                    "inverse-primary": "#ffb693",
+                    "on-background": "#261812",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container-low": "#fff1eb",
+                    "tertiary-container": "#059eff",
+                    "primary": "#a04100",
+                    "secondary-fixed-dim": "#ffb3b1",
+                    "on-surface-variant": "#5a4136",
+                    "tertiary-fixed-dim": "#9ccaff",
+                    "on-error": "#ffffff",
+                    "on-surface": "#261812",
+                    "tertiary": "#0062a1",
+                    "secondary-fixed": "#ffdad8",
+                    "on-secondary": "#ffffff",
+                    "on-primary-fixed": "#351000",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-fixed-variant": "#92001c",
+                    "on-error-container": "#93000a",
+                    "surface-container": "#ffeae1",
+                    "on-primary": "#ffffff",
+                    "surface-dim": "#efd5ca",
+                    "on-secondary-fixed": "#410007",
+                    "primary-fixed-dim": "#ffb693",
+                    "on-primary-fixed-variant": "#7a3000",
+                    "on-primary-container": "#572000",
+                    "surface-variant": "#f8ddd2"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "md": "16px",
+                    "lg": "24px",
+                    "unit": "4px",
+                    "xs": "4px",
+                    "sm": "8px",
+                    "xl": "48px",
+                    "container-max": "1280px",
+                    "gutter": "24px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "label-sm": ["Be Vietnam Pro"],
+                    "body-md": ["Be Vietnam Pro"],
+                    "body-lg": ["Be Vietnam Pro"],
+                    "headline-lg": ["Plus Jakarta Sans"],
+                    "headline-xl": ["Plus Jakarta Sans"],
+                    "label-bold": ["Be Vietnam Pro"]
+            },
+            "fontSize": {
+                    "headline-md": ["24px", {"lineHeight": "1.4", "fontWeight": "700"}],
+                    "label-sm": ["12px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                    "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.3", "fontWeight": "700"}],
+                    "headline-xl": ["40px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "label-bold": ["14px", {"lineHeight": "1.2", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        .star-rating:hover span {
+            color: #ff6b00;
+        }
+        .star-rating span:hover ~ span {
+            color: #e2bfb0;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md overflow-x-hidden">
+<nav class="fixed top-0 w-full z-50 border-b border-gray-100 bg-white/80 backdrop-blur-md shadow-sm">
+<div class="flex justify-between items-center px-6 py-4 max-w-7xl mx-auto">
+<span class="text-2xl font-black italic text-orange-600 tracking-tighter">Le Plat Béjaïa</span>
+<div class="hidden md:flex items-center space-x-lg">
+<a class="font-plus-jakarta text-sm font-semibold text-gray-600 hover:text-orange-500 transition-colors" href="#">Explorer</a>
+<a class="font-plus-jakarta text-sm font-semibold text-orange-600 border-b-2 border-orange-600 pb-1" href="#">Commandes</a>
+</div>
+<div class="flex items-center space-x-md">
+<button class="p-2 hover:bg-gray-50 rounded-lg transition-all active:scale-95">
+<span class="material-symbols-outlined text-gray-600">shopping_cart</span>
+</button>
+<button class="p-2 hover:bg-gray-50 rounded-lg transition-all active:scale-95">
+<span class="material-symbols-outlined text-gray-600">person</span>
+</button>
+</div>
+</div>
+</nav>
+<main class="pt-24 max-w-7xl mx-auto px-6 mb-xl">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-lg">
+<div class="lg:col-span-4">
+<div class="sticky top-28 space-y-md">
+<div class="bg-surface-container-lowest p-lg rounded-xl shadow-[0_4px_20px_rgba(160,65,0,0.05)] border border-surface-container">
+<img class="w-full h-48 object-cover rounded-lg mb-md" data-alt="A close-up high-angle shot of a traditional Algerian Couscous dish served in a rustic ceramic bowl. The golden semolina is topped with vibrant orange carrots, zucchini, and tender meat, illuminated by warm, natural afternoon light that highlights the rich textures. The scene is styled for a premium food app with a clean, appetizing, and hospitable atmosphere consistent with Mediterranean culinary culture." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC2EwBzysyIOVRrdymlZNKvLspXefYLE8sKY7LLSRxrFuAebsHbd_6MhcNnVqMtwtZoyn7hc1VOtbTm3Mz_4uwGwVrkTNaq233NP-D-x0HtdCOHnHrJYyvX4R0S4osU3zHnc5ECCC-rF9ADp8nmedh-8fo8gMcy3yefDv3fXygzoKJHP_moPP-ztIBDEA-H12CA3unuU09bXupzobt0CUPA1KhVQ_BYvqIpWEWxp2fXjDId9G4f0k6epzBvtsKlOHYc-JqEImAtAg"/>
+<h1 class="font-headline-md text-headline-md text-on-surface">Couscous Traditionnel</h1>
+<p class="text-on-surface-variant font-body-md mt-sm">Restaurant : Gourmandise de la Soummam</p>
+<div class="flex items-center mt-md space-x-xs">
+<span class="material-symbols-outlined text-orange-600" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-bold text-on-surface">4.8</span>
+<span class="text-on-surface-variant text-label-sm">(124 avis)</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-lg rounded-xl shadow-[0_4px_20px_rgba(160,65,0,0.05)] border border-surface-container">
+<h2 class="font-label-bold text-on-surface mb-md uppercase tracking-wider">Votre Expérience</h2>
+<div class="space-y-md">
+<div class="flex flex-col items-center py-md bg-surface-container-low rounded-lg">
+<span class="font-label-bold text-on-surface-variant mb-sm">Notez votre plat</span>
+<div class="star-rating flex space-x-xs">
+<span class="material-symbols-outlined text-outline-variant cursor-pointer text-4xl hover:scale-110 transition-transform" data-icon="star">star</span>
+<span class="material-symbols-outlined text-outline-variant cursor-pointer text-4xl hover:scale-110 transition-transform" data-icon="star">star</span>
+<span class="material-symbols-outlined text-outline-variant cursor-pointer text-4xl hover:scale-110 transition-transform" data-icon="star">star</span>
+<span class="material-symbols-outlined text-outline-variant cursor-pointer text-4xl hover:scale-110 transition-transform" data-icon="star">star</span>
+<span class="material-symbols-outlined text-outline-variant cursor-pointer text-4xl hover:scale-110 transition-transform" data-icon="star">star</span>
+</div>
+</div>
+<div class="space-y-xs">
+<label class="font-label-bold text-on-surface ml-1">Votre commentaire</label>
+<textarea class="w-full h-32 p-md bg-white border border-outline-variant rounded-lg focus:ring-2 focus:ring-primary-container focus:border-primary outline-none transition-all resize-none font-body-md" placeholder="Partagez les saveurs, la texture et votre satisfaction..."></textarea>
+</div>
+<button class="w-full py-md bg-primary-container text-on-primary font-label-bold rounded-lg shadow-md hover:bg-primary transition-all active:scale-[0.98]">
+                                Soumettre mon avis
+                            </button>
+</div>
+</div>
+</div>
+</div>
+<div class="lg:col-span-8 space-y-lg">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-md text-headline-md text-on-surface">Avis de la communauté</h3>
+<div class="flex space-x-sm">
+<span class="px-md py-sm bg-orange-600 text-white rounded-full font-label-bold text-sm">Les plus récents</span>
+<span class="px-md py-sm bg-surface-container-high text-on-surface-variant rounded-full font-label-bold text-sm cursor-pointer hover:bg-surface-container-highest transition-colors">Les mieux notés</span>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<div class="bg-surface-container-lowest p-lg rounded-xl border border-surface-container shadow-sm hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start mb-md">
+<div class="flex items-center space-x-sm">
+<div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center text-on-primary-fixed font-label-bold">AM</div>
+<div>
+<h4 class="font-label-bold text-on-surface">Amine M.</h4>
+<p class="text-label-sm text-on-surface-variant">Il y a 2 heures</p>
+</div>
+</div>
+<div class="flex text-orange-600">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+<p class="text-on-surface-variant font-body-md italic leading-relaxed">
+                            "Le meilleur couscous de Béjaïa ! La viande était incroyablement tendre et les légumes parfaitement assaisonnés. Livraison rapide comme d'habitude."
+                        </p>
+</div>
+<div class="bg-surface-container-lowest p-lg rounded-xl border border-surface-container shadow-sm hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start mb-md">
+<div class="flex items-center space-x-sm">
+<div class="w-10 h-10 rounded-full bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed font-label-bold">SK</div>
+<div>
+<h4 class="font-label-bold text-on-surface">Sara K.</h4>
+<p class="text-label-sm text-on-surface-variant">Hier</p>
+</div>
+</div>
+<div class="flex text-orange-600">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 0;">star</span>
+</div>
+</div>
+<p class="text-on-surface-variant font-body-md italic leading-relaxed">
+                            "Très bon goût authentique. Juste un peu trop de sauce pour mon goût personnel, mais la qualité des ingrédients est indéniable."
+                        </p>
+</div>
+<div class="md:col-span-2 relative overflow-hidden bg-primary-container p-lg rounded-xl text-on-primary">
+<div class="relative z-10">
+<div class="flex items-center space-x-sm mb-sm">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span class="font-label-bold uppercase tracking-widest text-xs">Avis vérifié</span>
+</div>
+<h4 class="font-headline-md text-white mb-sm">"On se croirait chez grand-mère !"</h4>
+<p class="font-body-lg opacity-90 max-w-2xl">
+                                Une expérience culinaire qui rappelle les déjeuners familiaux du vendredi. La semoule est travaillée à la main, ça se sent tout de suite. Merci au chef !
+                            </p>
+<div class="mt-md flex items-center space-x-md">
+<span class="font-label-bold text-white">— Karim B.</span>
+<div class="h-4 w-px bg-white/30"></div>
+<div class="flex text-white">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+</div>
+<div class="absolute right-[-20px] bottom-[-20px] opacity-10 rotate-12">
+<span class="material-symbols-outlined text-[120px]">restaurant</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-lg rounded-xl border border-surface-container shadow-sm hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start mb-md">
+<div class="flex items-center space-x-sm">
+<div class="w-10 h-10 rounded-full bg-tertiary-fixed flex items-center justify-center text-on-tertiary-fixed font-label-bold">LY</div>
+<div>
+<h4 class="font-label-bold text-on-surface">Lydia Y.</h4>
+<p class="text-label-sm text-on-surface-variant">Il y a 3 jours</p>
+</div>
+</div>
+<div class="flex text-orange-600">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+<p class="text-on-surface-variant font-body-md italic leading-relaxed">
+                            "Portion généreuse et saveurs traditionnelles respectées. Je recommande vivement pour une faim de loup."
+                        </p>
+<div class="mt-md flex space-x-sm">
+<img class="w-16 h-16 rounded object-cover" data-alt="A macro shot of a delicious plate of Mediterranean stew on a wooden table, featuring vibrant vegetables and aromatic steam rising. The lighting is soft and cinematic, highlighting the moisture and richness of the sauce. The overall aesthetic is warm and inviting, fitting for a professional food review interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAozHAg50ayKH-xWaonEWrjghVeLo59ijFo-Z3t8sTw1vAOVB2d5Pey0JGZIujF67M56bcaBcd1BfYcAaFrG6MxM-9uy6Pp52VVwcxTEPhFbbatsfq4JsDjL1iadyz0UMdv7Bi0j4PQ802Vis7KgpqtW8vVZS4JYu_3e34qEMl4s6Vze-BThq80BMe_2rz95EVYrRoam4M30gO00l45VSwT4Je5uCz9DGVfDe1TVCiMEnk8MZLCIZxGCmAqwQLJqmMI4IQSFlCSJg"/>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-lg rounded-xl border border-surface-container shadow-sm hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start mb-md">
+<div class="flex items-center space-x-sm">
+<div class="w-10 h-10 rounded-full bg-secondary-fixed-dim flex items-center justify-center text-on-secondary-fixed font-label-bold">OH</div>
+<div>
+<h4 class="font-label-bold text-on-surface">Omar H.</h4>
+<p class="text-label-sm text-on-surface-variant">La semaine dernière</p>
+</div>
+</div>
+<div class="flex text-orange-600">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 0;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 0;">star</span>
+</div>
+</div>
+<p class="text-on-surface-variant font-body-md italic leading-relaxed">
+                            "Correct mais un peu froid à l'arrivée. Le restaurant reste une bonne adresse mais attention au temps de livraison en période de pointe."
+                        </p>
+</div>
+</div>
+<div class="flex justify-center pt-md">
+<button class="px-xl py-md border-2 border-primary text-primary font-label-bold rounded-lg hover:bg-orange-50 transition-colors">
+                        Voir plus d'avis
+                    </button>
+</div>
+</div>
+</div>
+</main>
+<footer class="w-full py-12 px-6 border-t mt-24 bg-gray-50 dark:bg-gray-900 border-gray-200">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-8 max-w-7xl mx-auto">
+<div class="col-span-1 md:col-span-1">
+<span class="font-black text-xl text-gray-900 dark:text-white">Le Plat Béjaïa</span>
+<p class="font-plus-jakarta text-xs text-gray-500 dark:text-gray-400 mt-md leading-relaxed">
+                    © 2024 Le Plat Béjaïa. La saveur locale livrée chez vous. La tradition au bout des doigts.
+                </p>
+</div>
+<div>
+<h5 class="font-label-bold text-on-surface mb-md">Découvrir</h5>
+<ul class="space-y-sm">
+<li><a class="font-plus-jakarta text-xs text-gray-500 hover:text-orange-500 underline decoration-orange-500/30 underline-offset-4 transition-all" href="#">À propos</a></li>
+<li><a class="font-plus-jakarta text-xs text-gray-500 hover:text-orange-500 underline decoration-orange-500/30 underline-offset-4 transition-all" href="#">Devenir Partenaire</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-label-bold text-on-surface mb-md">Aide</h5>
+<ul class="space-y-sm">
+<li><a class="font-plus-jakarta text-xs text-gray-500 hover:text-orange-500 underline decoration-orange-500/30 underline-offset-4 transition-all" href="#">Centre d'aide</a></li>
+<li><a class="font-plus-jakarta text-xs text-gray-500 hover:text-orange-500 underline decoration-orange-500/30 underline-offset-4 transition-all" href="#">Confidentialité</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-label-bold text-on-surface mb-md">Suivez-nous</h5>
+<div class="flex space-x-md">
+<span class="material-symbols-outlined text-gray-500 hover:text-orange-500 cursor-pointer">public</span>
+<span class="material-symbols-outlined text-gray-500 hover:text-orange-500 cursor-pointer">share</span>
+<span class="material-symbols-outlined text-gray-500 hover:text-orange-500 cursor-pointer">thumb_up</span>
+</div>
+</div>
+</div>
+</footer>
+<script src="../js/route_guard.js"></script>
+<script src="../js/acc.js"></script>
+</body></html>

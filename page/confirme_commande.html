@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Be+Vietnam+Pro:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "error-container": "#ffdad6",
+                    "on-tertiary-fixed-variant": "#00497b",
+                    "on-tertiary-fixed": "#001d35",
+                    "surface-bright": "#fff8f6",
+                    "outline-variant": "#e2bfb0",
+                    "secondary-container": "#db313f",
+                    "background": "#fff8f6",
+                    "inverse-on-surface": "#ffede6",
+                    "secondary": "#b7102a",
+                    "surface-container-highest": "#f8ddd2",
+                    "on-tertiary-container": "#003357",
+                    "primary-fixed": "#ffdbcc",
+                    "error": "#ba1a1a",
+                    "inverse-surface": "#3d2d26",
+                    "outline": "#8e7164",
+                    "surface-tint": "#a04100",
+                    "primary-container": "#ff6b00",
+                    "on-secondary-container": "#fffbff",
+                    "tertiary-fixed": "#d0e4ff",
+                    "surface": "#fff8f6",
+                    "surface-container-high": "#fee3d8",
+                    "inverse-primary": "#ffb693",
+                    "on-background": "#261812",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container-low": "#fff1eb",
+                    "tertiary-container": "#059eff",
+                    "primary": "#a04100",
+                    "secondary-fixed-dim": "#ffb3b1",
+                    "on-surface-variant": "#5a4136",
+                    "tertiary-fixed-dim": "#9ccaff",
+                    "on-error": "#ffffff",
+                    "on-surface": "#261812",
+                    "tertiary": "#0062a1",
+                    "secondary-fixed": "#ffdad8",
+                    "on-secondary": "#ffffff",
+                    "on-primary-fixed": "#351000",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-fixed-variant": "#92001c",
+                    "on-error-container": "#93000a",
+                    "surface-container": "#ffeae1",
+                    "on-primary": "#ffffff",
+                    "surface-dim": "#efd5ca",
+                    "on-secondary-fixed": "#410007",
+                    "primary-fixed-dim": "#ffb693",
+                    "on-primary-fixed-variant": "#7a3000",
+                    "on-primary-container": "#572000",
+                    "surface-variant": "#f8ddd2"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "md": "16px",
+                    "lg": "24px",
+                    "unit": "4px",
+                    "xs": "4px",
+                    "sm": "8px",
+                    "xl": "48px",
+                    "container-max": "1280px",
+                    "gutter": "24px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "label-sm": ["Be Vietnam Pro"],
+                    "body-md": ["Be Vietnam Pro"],
+                    "body-lg": ["Be Vietnam Pro"],
+                    "headline-lg": ["Plus Jakarta Sans"],
+                    "headline-xl": ["Plus Jakarta Sans"],
+                    "label-bold": ["Be Vietnam Pro"]
+            },
+            "fontSize": {
+                    "headline-md": ["24px", {"lineHeight": "1.4", "fontWeight": "700"}],
+                    "label-sm": ["12px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                    "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.3", "fontWeight": "700"}],
+                    "headline-xl": ["40px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "label-bold": ["14px", {"lineHeight": "1.2", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .bg-glass {
+            backdrop-filter: blur(12px);
+            background-color: rgba(255, 255, 255, 0.8);
+        }
+        .custom-shadow-l1 {
+            box-shadow: 0 4px 20px rgba(160, 65, 0, 0.05);
+        }
+        .custom-shadow-l2 {
+            box-shadow: 0 8px 24px rgba(160, 65, 0, 0.1);
+        }
+        /* Modal carte bancaire */
+        .card-modal-overlay {
+            position: fixed;
+            inset: 0;
+            background-color: rgba(38, 24, 18, 0.55);
+            backdrop-filter: blur(6px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            opacity: 0;
+            transition: opacity 200ms ease-out;
+            padding: 16px;
+        }
+        .card-modal-overlay.is-open {
+            opacity: 1;
+        }
+        .card-modal-panel {
+            transform: translateY(12px) scale(0.97);
+            opacity: 0;
+            transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms ease-out;
+            max-height: calc(100vh - 32px);
+            overflow-y: auto;
+        }
+        .card-modal-overlay.is-open .card-modal-panel {
+            transform: translateY(0) scale(1);
+            opacity: 1;
+        }
+        /* Visu carte bancaire */
+        .cc-preview {
+            background: linear-gradient(135deg, #a04100 0%, #ff6b00 60%, #ffb693 100%);
+            color: #ffffff;
+            border-radius: 16px;
+            padding: 20px 22px;
+            box-shadow: 0 18px 40px rgba(160, 65, 0, 0.25);
+            position: relative;
+            overflow: hidden;
+            min-height: 180px;
+            font-family: 'Be Vietnam Pro', sans-serif;
+        }
+        .cc-preview::before {
+            content: "";
+            position: absolute;
+            top: -40px;
+            right: -40px;
+            width: 160px;
+            height: 160px;
+            background: radial-gradient(circle, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0) 70%);
+        }
+        .cc-chip {
+            width: 44px;
+            height: 32px;
+            border-radius: 6px;
+            background: linear-gradient(135deg, #ffdbcc 0%, #ffb693 100%);
+            box-shadow: inset 0 0 0 1px rgba(0,0,0,0.08);
+        }
+        .cc-number {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 22px;
+            letter-spacing: 0.12em;
+            font-weight: 700;
+        }
+        .cc-input-error {
+            border-color: #ba1a1a !important;
+            box-shadow: 0 0 0 1px #ba1a1a;
+        }
+        .cc-field-error {
+            color: #ba1a1a;
+            font-size: 12px;
+            font-weight: 500;
+            margin-top: 4px;
+            min-height: 14px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        @keyframes cc-spin {
+            to { transform: rotate(360deg); }
+        }
+        .cc-spinner {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid rgba(255,255,255,0.4);
+            border-top-color: #ffffff;
+            border-radius: 50%;
+            animation: cc-spin 0.7s linear infinite;
+        }
+    </style>
+</head>
+<body class="bg-background font-body-md text-on-background">
+<!-- TopNavBar (Shell Suppression: Not suppressed for checkout as it acts as breadcrumb home) -->
+<nav class="fixed top-0 w-full z-50 border-b bg-white/80 backdrop-blur-md border-gray-100 shadow-sm">
+<div class="flex justify-between items-center px-6 py-4 max-w-7xl mx-auto">
+<div class="text-2xl font-black italic text-orange-600 tracking-tighter">Le Plat Béjaïa</div>
+<div class="hidden md:flex space-x-lg">
+<a class="font-plus-jakarta text-sm font-semibold text-gray-600 hover:text-orange-500 transition-colors" href="#">Explorer</a>
+<a class="font-plus-jakarta text-sm font-semibold text-orange-600 border-b-2 border-orange-600 pb-1" href="#">Commandes</a>
+</div>
+<div class="flex items-center space-x-md">
+<button class="material-symbols-outlined text-on-surface-variant hover:bg-gray-50 p-2 rounded-lg transition-all active:scale-95">shopping_cart</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:bg-gray-50 p-2 rounded-lg transition-all active:scale-95">person</button>
+</div>
+</div>
+</nav>
+<main class="pt-32 pb-xl px-6 max-w-7xl mx-auto">
+<!-- Header Section -->
+<header class="mb-xl">
+<h1 class="font-headline-xl text-headline-xl text-on-surface mb-2">Finalisez votre commande</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Vérifiez vos informations avant de confirmer la saveur.</p>
+</header>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-lg items-start">
+<!-- Left Column: Checkout Form -->
+<div class="lg:col-span-8 space-y-lg">
+<!-- Delivery Address Section -->
+<section class="bg-surface-container-lowest rounded-xl p-lg custom-shadow-l1 border border-surface-variant">
+<div class="flex items-center justify-between mb-lg">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary" data-weight="fill">location_on</span>
+<h2 class="font-headline-md text-headline-md">Adresse de livraison</h2>
+</div>
+<button class="text-primary font-label-bold text-label-bold hover:underline">Utiliser une adresse enregistrée</button>
+</div>
+<div class="space-y-md">
+<div>
+<label class="font-label-bold text-label-bold mb-2 block text-on-surface-variant">Quartier ou Rue à Béjaïa</label>
+<div class="relative">
+<input class="w-full bg-surface-container-low border-outline-variant rounded-lg px-md py-3 focus:ring-2 focus:ring-primary-container focus:border-primary outline-none transition-all font-body-md" placeholder="Ex: Cité 1000 logements, Ihaddaden..." type="text"/>
+<span class="material-symbols-outlined absolute right-3 top-3 text-on-surface-variant">search</span>
+</div>
+</div>
+<!-- Map Picker Mockup -->
+<div class="relative w-full h-48 rounded-xl overflow-hidden border border-surface-variant">
+<img class="w-full h-full object-cover" data-alt="A highly detailed 3D digital map visualization of Béjaïa, Algeria, highlighting coastal roads and urban grid patterns. The map is presented in a bright, clean light-mode interface with orange primary navigation markers and soft blue ocean textures. The aesthetic is modern and professional, featuring smooth topographical shadows and clear street typography consistent with a high-end food delivery application." data-location="Béjaïa, Algeria" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCE9jmvsb3OIiestD4oY3juFx_4DMAC1kOzP4jjb-53V_yUDrMAlrAxEarNs132A0kDzzaNulcf9C4KESbw5o4sGy7kwizK8szGBIYyANZJVFsGVmd39R2QDV-qt9k7IBKLzEJ2FgDsv_FysL8S8Us6-Z4pl3ZtH8QhoSgXSuvua8q2eA2w4VNS2SSwjroNf3zWGWNlSM4RYrptkqHPRGHmHe8u1CBQ2vd32Ix7A_6rRU0U4fTlJzHZCGTV0lIvMTFS3usMMnj4sg"/>
+<div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+<div class="bg-primary text-white p-2 rounded-full shadow-lg">
+<span class="material-symbols-outlined" data-weight="fill" style="font-variation-settings: 'FILL' 1;">location_on</span>
+</div>
+</div>
+<button class="absolute bottom-3 right-3 bg-white/90 backdrop-blur text-primary px-3 py-1.5 rounded-lg font-label-bold text-sm shadow-md flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">fullscreen</span> Agrandir la carte
+                            </button>
+</div>
+</div>
+</section>
+<!-- Payment Method Section -->
+<section class="bg-surface-container-lowest rounded-xl p-lg custom-shadow-l1 border border-surface-variant">
+<div class="flex items-center gap-sm mb-lg">
+<span class="material-symbols-outlined text-primary" data-weight="fill">payments</span>
+<h2 class="font-headline-md text-headline-md">Mode de paiement</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<!-- Option 1: Cash -->
+<label class="relative cursor-pointer group">
+<input checked="" class="peer sr-only" name="payment" type="radio"/>
+<div class="p-md border-2 border-surface-variant rounded-xl group-hover:bg-surface-container-low peer-checked:border-primary peer-checked:bg-primary-fixed/10 transition-all">
+<div class="flex items-center gap-md">
+<div class="bg-surface-container-high p-3 rounded-full text-primary">
+<span class="material-symbols-outlined">payments</span>
+</div>
+<div>
+<div class="font-label-bold text-on-surface">Espèces à la livraison</div>
+<div class="text-label-sm text-on-surface-variant">Payez au livreur</div>
+</div>
+<div class="ml-auto">
+<div class="w-5 h-5 rounded-full border-2 border-outline-variant peer-checked:border-primary peer-checked:bg-primary flex items-center justify-center">
+<div class="w-2 h-2 bg-white rounded-full"></div>
+</div>
+</div>
+</div>
+</div>
+</label>
+<!-- Option 2: Card -->
+<label class="relative cursor-pointer group">
+<input class="peer sr-only" name="payment" type="radio"/>
+<div class="p-md border-2 border-surface-variant rounded-xl group-hover:bg-surface-container-low peer-checked:border-primary peer-checked:bg-primary-fixed/10 transition-all">
+<div class="flex items-center gap-md">
+<div class="bg-surface-container-high p-3 rounded-full text-primary">
+<span class="material-symbols-outlined">credit_card</span>
+</div>
+<div>
+<div class="font-label-bold text-on-surface">Carte bancaire</div>
+<div class="text-label-sm text-on-surface-variant">CIB ou Edahabia</div>
+</div>
+<div class="ml-auto">
+<div class="w-5 h-5 rounded-full border-2 border-outline-variant"></div>
+</div>
+</div>
+</div>
+</label>
+</div>
+</section>
+</div>
+<!-- Right Column: Order Summary (Sticky) -->
+<div class="lg:col-span-4 sticky top-32">
+<section class="bg-surface-container-lowest rounded-xl custom-shadow-l2 border border-surface-variant overflow-hidden">
+<div class="p-lg bg-primary-container/10 border-b border-surface-variant">
+<h2 class="font-headline-md text-headline-md text-on-primary-container">Votre commande</h2>
+</div>
+<div class="p-lg space-y-md">
+<!-- Order Items -->
+<div class="space-y-4">
+<div class="flex justify-between items-start">
+<div class="flex gap-md">
+<div class="w-16 h-16 rounded-lg overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="A close-up gourmet photography of a traditional Algerian Couscous dish served in a rustic ceramic bowl. The dish features golden steamed semolina topped with vibrant seasonal vegetables and tender lamb meat, illuminated by warm, natural afternoon sunlight. The background is a minimalist, clean kitchen setting with soft orange accents, maintaining a high-quality, appetising visual style consistent with a premium food app." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQ3_uOsbRUffVBntOXUTPXi0Mg3J6CR5BnSV7aqX1RLQWGreT_2nK1iYF9LK5wEMy_jbeW55NflY1G1ZXIPv_saW36UTNJrWMkTyvuHrO8RysVM2-TVKkAlIIGViLqsVZTgO-AxVD8U8KgRL5ppxCrlIOM5IjHTEUyBdTQlWByuifcDQ9-P4DckJ8sLMfhX97BSY4gtmrcY7cHT-5cYxbgIDSHmAgcdNSrDlpiaLWnmIyVGEwupH7RK15PvmKU496tv79P_cvy_Q"/>
+</div>
+<div>
+<div class="font-label-bold text-on-surface">Couscous Traditionnel (Agneau)</div>
+<div class="text-label-sm text-on-surface-variant">Quantité: 1</div>
+</div>
+</div>
+<div class="font-label-bold">1,200 DA</div>
+</div>
+<div class="flex justify-between items-start">
+<div class="flex gap-md">
+<div class="w-16 h-16 rounded-lg overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="A refreshing professional beverage shot of a chilled local fruit juice in a crystal clear glass with condensation droplets. The bright orange-tinted liquid sits against a soft-focus background of a modern Mediterranean dining room. The lighting is bright and high-key, highlighting the fresh texture and vibrant color, aligned with an energetic and welcoming brand identity for a delivery service." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDkdfS9tYCUGbDgLidEwHqflgUhc1urS_v3mR1fS8IKA0jojJ-nbQ8gXsXKRYZ8fQdZkPHEsLoQigBvdnzKqomujEUwvPc8rix3E3MgudrclGI45jPicNTgK2wTHIK2DGn-IKQSMA0amfwmrUffbuei43dKAdOW7vvMOXavFdpPGgKgiqs3mcMECpr_hNdHMX89jYoLBd_qS3eU50C-i7bMZIqZwiZNrKrpsM_aoelEnp5IW9fRrJTTYpF9f44hglkA-GNF8dX5uA"/>
+</div>
+<div>
+<div class="font-label-bold text-on-surface">Jus d'orange frais</div>
+<div class="text-label-sm text-on-surface-variant">Quantité: 2</div>
+</div>
+</div>
+<div class="font-label-bold">400 DA</div>
+</div>
+</div>
+<div class="border-t border-surface-variant pt-md space-y-2">
+<div class="flex justify-between text-on-surface-variant">
+<span class="font-body-md">Sous-total</span>
+<span class="font-body-md">1,600 DA</span>
+</div>
+<div class="flex justify-between text-on-surface-variant">
+<span class="font-body-md">Frais de livraison</span>
+<span class="font-body-md">150 DA</span>
+</div>
+<div class="flex justify-between items-center pt-md border-t border-primary/20">
+<span class="font-headline-md text-headline-md text-on-surface">Total</span>
+<span class="font-headline-md text-headline-md text-primary">1,750 DA</span>
+</div>
+</div>
+<!-- Main CTA -->
+<button class="w-full bg-primary-container text-on-primary-fixed-variant hover:bg-primary transition-all rounded-lg py-4 font-headline-md text-headline-md shadow-lg active:scale-95 mt-lg">
+                            Valider et payer
+                        </button>
+<p class="text-center text-label-sm text-on-surface-variant">
+                            En validant, vous acceptez nos <a class="underline" href="#">Conditions Générales</a>.
+                        </p>
+</div>
+</section>
+<!-- Promo Badge Area -->
+<div class="mt-md bg-secondary-container rounded-xl p-md flex items-center gap-md text-on-secondary-container">
+<span class="material-symbols-outlined" data-weight="fill">verified</span>
+<div>
+<div class="font-label-bold">Offre de bienvenue</div>
+<div class="text-label-sm opacity-90">-10% déjà appliqués sur votre total.</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full py-12 px-6 border-t mt-24 bg-gray-50 dark:bg-gray-900 border-gray-200 dark:border-gray-800">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-8 max-w-7xl mx-auto">
+<div class="md:col-span-1">
+<div class="font-black text-xl text-gray-900 dark:text-white mb-4">Le Plat Béjaïa</div>
+<p class="font-plus-jakarta text-xs text-gray-500 dark:text-gray-400">© 2024 Le Plat Béjaïa. La saveur locale livrée chez vous.</p>
+</div>
+<div>
+<h4 class="font-label-bold text-on-surface mb-4">Menu</h4>
+<ul class="space-y-2">
+<li><a class="font-plus-jakarta text-xs text-gray-500 hover:text-orange-500 underline decoration-orange-500/30 underline-offset-4 transition-all" href="#">Explorer</a></li>
+<li><a class="font-plus-jakarta text-xs text-orange-600 font-medium" href="#">Commandes</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-label-bold text-on-surface mb-4">Légal</h4>
+<ul class="space-y-2">
+<li><a class="font-plus-jakarta text-xs text-gray-500 hover:text-orange-500 underline decoration-orange-500/30 underline-offset-4 transition-all" href="#">Confidentialité</a></li>
+<li><a class="font-plus-jakarta text-xs text-gray-500 hover:text-orange-500 underline decoration-orange-500/30 underline-offset-4 transition-all" href="#">Conditions Générales</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-label-bold text-on-surface mb-4">Aide</h4>
+<ul class="space-y-2">
+<li><a class="font-plus-jakarta text-xs text-gray-500 hover:text-orange-500 underline decoration-orange-500/30 underline-offset-4 transition-all" href="#">Centre d'aide</a></li>
+<li><a class="font-plus-jakarta text-xs text-gray-500 hover:text-orange-500 underline decoration-orange-500/30 underline-offset-4 transition-all" href="#">Devenir Partenaire</a></li>
+</ul>
+</div>
+</div>
+</footer>
+<script src="../js/route_guard.js"></script>
+<script src="confirme_command.js"></script>
+<script src="../js/acc.js"></script>
+</body></html>

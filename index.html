@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+
+<html lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link rel="stylesheet" href="./dist/styles.css"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Be+Vietnam+Pro:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .glass-effect {
+        backdrop-filter: blur(12px);
+        background: rgba(255, 255, 255, 0.8);
+      }
+      .soft-shadow {
+        box-shadow: 0 4px 20px rgba(160, 65, 0, 0.05);
+      }
+      .hover-shadow:hover {
+        box-shadow: 0 8px 24px rgba(160, 65, 0, 0.1);
+      }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md">
+<!-- Top Navigation Bar -->
+<header class="fixed top-0 w-full z-50 bg-white/80 backdrop-blur-md border-b border-gray-100 shadow-sm">
+<div class="flex justify-between items-center px-6 py-4 max-w-7xl mx-auto">
+<a class="text-2xl font-black italic text-orange-600 tracking-tighter" href="#">Le Plat Béjaïa</a>
+<nav class="hidden md:flex items-center space-x-8 font-plus-jakarta text-sm font-semibold">
+<a class="text-orange-600 border-b-2 border-orange-600 pb-1" href="#">Explorer</a>
+<a class="text-gray-600 hover:text-orange-500 transition-colors" href="#">Commandes</a>
+</nav>
+<div class="flex items-center space-x-4">
+<button class="px-4 py-2 text-label-bold font-plus-jakarta text-orange-600 hover:bg-orange-50 rounded-lg transition-all">Connexion</button>
+<button class="px-6 py-2 bg-primary-container text-white text-label-bold font-plus-jakarta rounded-lg active:scale-95 duration-200 shadow-md">Inscription</button>
+<div class="flex items-center space-x-2 ml-2">
+<span class="material-symbols-outlined text-gray-600 cursor-pointer p-2 hover:bg-gray-50 rounded-lg transition-all">shopping_cart</span>
+<span class="material-symbols-outlined text-gray-600 cursor-pointer p-2 hover:bg-gray-50 rounded-lg transition-all">person</span>
+</div>
+</div>
+</div>
+</header>
+<main class="pt-20">
+<!-- Hero Section -->
+<section class="relative min-h-[870px] flex items-center overflow-hidden">
+<div class="absolute inset-0 z-0">
+<img class="w-full h-full object-cover opacity-90" data-alt="A cinematic, high-angle view of a beautifully set dining table featuring traditional Kabyle cuisine and modern fusion dishes. Warm, golden sunlight streams through a window, highlighting the rich textures of handmade pottery and fresh Mediterranean ingredients. The atmosphere is vibrant, inviting, and appetizing, reflecting the energetic spirit of Béjaïa. Soft orange and deep red accents harmonize with a clean, bright background, creating a high-end, contemporary aesthetic for a premium food delivery service." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD4isVdLfqRc5Nup-xjDC7az13ve4BnrSKjtZL15GNCFd8-wLB-amEoSa4mKSWIH-sX29WW2O_O6L9d1QBCjFLVBfJ1r9w9szFHcZfS-PS5GRcQKmOi03wj-tvRbSfo5ypudoZ75w75fMthzyZiiZXtcFXd0ZjCcDUOs4EO5LC-nC8SGMTITOMXD8uLE5vL1NAEU8x9UIl-7TWlOUyHi_0C7EAp4W6PZH3v5GrXM_x1v_GD38bx4uELPCnXLOG0Zpt0u7LJrGpP0g"/>
+<div class="absolute inset-0 bg-gradient-to-r from-background via-background/80 to-transparent"></div>
+</div>
+<div class="relative z-10 max-w-7xl mx-auto px-6 w-full">
+<div class="max-w-2xl">
+<h1 class="font-headline-xl text-headline-xl text-on-background mb-6">
+                        Savourez le meilleur de <span class="text-primary">Béjaïa</span>, livré chez vous.
+                    </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-10 max-w-lg">
+                        Découvrez les trésors culinaires de la perle de la Kabylie. Des plats traditionnels aux saveurs internationales, tout est à portée de clic.
+                    </p>
+<div class="flex flex-col sm:flex-row gap-4 p-2 bg-white rounded-xl shadow-xl max-w-xl">
+<div class="flex-1 flex items-center px-4 space-x-3">
+
+<div class="mt-8 flex items-center space-x-4">
+<div class="flex -space-x-3">
+<div class="w-10 h-10 rounded-full border-2 border-white bg-gray-200"></div>
+<div class="w-10 h-10 rounded-full border-2 border-white bg-gray-300"></div>
+<div class="w-10 h-10 rounded-full border-2 border-white bg-gray-400"></div>
+</div>
+<p class="text-label-sm font-label-sm text-on-surface-variant">
+                            Rejoint par <span class="font-bold text-primary">2,500+</span> gourmands à Béjaïa
+                        </p>
+</div>
+</div>
+</div>
+</section>
+<!-- How It Works Section -->
+<section class="py-24 max-w-7xl mx-auto px-6">
+<div class="text-center mb-16">
+<h2 class="font-headline-lg text-headline-lg text-on-background mb-4">Comment ça marche</h2>
+<div class="w-24 h-1.5 bg-primary-container mx-auto rounded-full"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+<!-- Step 1 -->
+<div class="group text-center">
+<div class="w-24 h-24 bg-surface-container mx-auto rounded-3xl flex items-center justify-center mb-6 group-hover:bg-primary-fixed transition-colors duration-300">
+<span class="material-symbols-outlined text-4xl text-primary" data-weight="fill">restaurant</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-2">1. Cherchez</h3>
+<p class="text-body-md text-on-surface-variant">Trouvez vos restos préférés parmi une sélection rigoureuse de la ville.</p>
+</div>
+<!-- Step 2 -->
+<div class="group text-center">
+<div class="w-24 h-24 bg-surface-container mx-auto rounded-3xl flex items-center justify-center mb-6 group-hover:bg-primary-fixed transition-colors duration-300">
+<span class="material-symbols-outlined text-4xl text-primary" data-weight="fill">shopping_cart_checkout</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-2">2. Commandez</h3>
+<p class="text-body-md text-on-surface-variant">Choisissez vos plats et personnalisez-les selon vos envies du moment.</p>
+</div>
+<!-- Step 3 -->
+<div class="group text-center">
+<div class="w-24 h-24 bg-surface-container mx-auto rounded-3xl flex items-center justify-center mb-6 group-hover:bg-primary-fixed transition-colors duration-300">
+<span class="material-symbols-outlined text-4xl text-primary" data-weight="fill">delivery_dining</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-2">3. Recevez</h3>
+<p class="text-body-md text-on-surface-variant">Livraison rapide à votre porte, avec suivi en temps réel dans tout Béjaïa.</p>
+</div>
+</div>
+</section>
+<!-- Featured Restaurants -->
+<section class="py-24 bg-surface-container-low">
+<div class="max-w-7xl mx-auto px-6">
+<div class="flex justify-between items-end mb-12">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-background">Restaurants en vedette</h2>
+<p class="text-body-md text-on-surface-variant">Les adresses incontournables recommandées par la communauté.</p>
+</div>
+<button class="text-primary font-label-bold flex items-center space-x-2 hover:underline">
+<span>Voir tout</span>
+<span class="material-symbols-outlined text-sm">arrow_forward_ios</span>
+</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<!-- Restaurant Card 1 -->
+<div class="bg-white rounded-xl overflow-hidden soft-shadow hover-shadow transition-all duration-300 group">
+<div class="relative h-56 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="An exquisite close-up of a traditional Berber couscous dish served in a hand-painted ceramic bowl, surrounded by fresh herbs and warm candlelight. The restaurant setting is rustic yet modern, with soft wooden textures and a warm, inviting glow. The image uses a vibrant orange and earthy palette to evoke a sense of heritage and authentic flavor, perfectly aligned with a professional culinary aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCfY0n-Xa4Ax6Wh0hHXN6-iWT1TaM3x4W0le29r-0ZuZa1YJYgD_koYCmdpTo-Xh65D69VzUzt3dlD7T0cVkSJDHY67L8MU3Lsr30qOvY97kEeoc1bjveBtlTf2a1g-hkq4iU5rKbhktbQVuj6HvAfhdAI7VUlA0RUY6tP64ZTHmLI4Ja37728xySKnEWnrGib0CswDegcCagVydBMaRV-L3eVWU5wQ-7koO9nt8c8cn4ltOURt0YioRGioB2rUmhFiNhWpHrSXzA"/>
+<div class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full flex items-center space-x-1 shadow-sm">
+<span class="material-symbols-outlined text-yellow-500 text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-label-bold">4.8</span>
+</div>
+<div class="absolute bottom-4 left-4">
+<span class="bg-primary-container text-white text-[10px] uppercase font-bold px-3 py-1 rounded-full shadow-lg">Populaire</span>
+</div>
+</div>
+<div class="p-6">
+<h3 class="font-headline-md text-headline-md mb-1">Le Gourmet Kabyle</h3>
+<div class="flex items-center space-x-2 mb-4">
+<span class="px-3 py-1 bg-gray-100 text-gray-600 rounded-full text-xs font-medium">Traditionnel</span>
+<span class="px-3 py-1 bg-gray-100 text-gray-600 rounded-full text-xs font-medium">Kabyle</span>
+</div>
+<div class="flex justify-between items-center pt-4 border-t border-gray-50">
+<span class="text-label-sm text-on-surface-variant flex items-center">
+<span class="material-symbols-outlined text-sm mr-1">schedule</span> 20-30 min
+                                </span>
+<button class="text-primary-container font-label-bold border-2 border-primary-container px-4 py-1.5 rounded-lg hover:bg-primary-container hover:text-white transition-colors">Commander</button>
+</div>
+</div>
+</div>
+<!-- Restaurant Card 2 -->
+<div class="bg-white rounded-xl overflow-hidden soft-shadow hover-shadow transition-all duration-300 group">
+<div class="relative h-56 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="A mouth-watering shot of a fresh Neapolitan pizza being pulled from a wood-fired oven, with molten mozzarella cheese stretching and vibrant red tomato sauce bubbling. The background features a stylish, minimalist pizzeria with industrial elements and warm copper lighting. The overall mood is energetic and appetizing, using a bold color palette of deep reds and crispy browns to emphasize freshness and speed." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBLNu0Ax1sodJ5Aw2FQUK2Uf6FqT0-qJUFs-UxJ3ez6BPkEWHyiHfA9uh3vzVBzA_Ov1Foam-Ao7r8RmZRpaM5OVezeSLVmEFggXiJe0ozIO2UhNk_-ygtOvF92z8rJqrUG3Vcfnvd1qdR0OzYJ74oLgBpHGhhtyv7pHguRtaMKspB6UeQb3PWjylaXxVukh6SipckVXjy4ymLhEZa1ulYOz3RbwAa7R1iStFUSImHxvBnXWbQBsl_eWUrDeKOqyH9GGXvwYR54rw"/>
+<div class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full flex items-center space-x-1 shadow-sm">
+<span class="material-symbols-outlined text-yellow-500 text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-label-bold">4.6</span>
+</div>
+<div class="absolute bottom-4 left-4">
+<span class="bg-secondary-container text-white text-[10px] uppercase font-bold px-3 py-1 rounded-full shadow-lg">Offre -20%</span>
+</div>
+</div>
+<div class="p-6">
+<h3 class="font-headline-md text-headline-md mb-1">Pizzeria Napoli</h3>
+<div class="flex items-center space-x-2 mb-4">
+<span class="px-3 py-1 bg-gray-100 text-gray-600 rounded-full text-xs font-medium">Italien</span>
+<span class="px-3 py-1 bg-gray-100 text-gray-600 rounded-full text-xs font-medium">Pizza</span>
+</div>
+<div class="flex justify-between items-center pt-4 border-t border-gray-50">
+<span class="text-label-sm text-on-surface-variant flex items-center">
+<span class="material-symbols-outlined text-sm mr-1">schedule</span> 15-25 min
+                                </span>
+<button class="text-primary-container font-label-bold border-2 border-primary-container px-4 py-1.5 rounded-lg hover:bg-primary-container hover:text-white transition-colors">Commander</button>
+</div>
+</div>
+</div>
+<!-- Restaurant Card 3 -->
+<div class="bg-white rounded-xl overflow-hidden soft-shadow hover-shadow transition-all duration-300 group">
+<div class="relative h-56 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="A bright and airy overhead shot of a vibrant poke bowl filled with fresh salmon, avocado, mango, and colorful vegetables. The setting is clean and minimalist, with white marble surfaces and natural greenery. The lighting is high-key and fresh, highlighting the health-conscious and modern nature of the food. The aesthetic is crisp and high-end, utilizing a palette of fresh greens and soft neutral tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBhARsV5tARW7xqiC_bEOti_nUzrUiyBESKZ-yl45bLqP-_AUjHyWhpgjGj3x4r40oOu3aJsMdAmXUTswiAB4cXcZQczeBlMFouD6FVLJbBJ3hG16fANJzOJlFJRruarL6ZXt3DFPJDhnj84lhaXIremsRRE9P47uBlb6Jn8yFgVs2siOlL343BAP4ifOf5t8a4ao15QuhbD3dmN2ok9mL4VN0OEI8bvk_9WR6a5REpsiaoYOKhvL3vi1r6FGtLTuOvW3KOos6dxg"/>
+<div class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full flex items-center space-x-1 shadow-sm">
+<span class="material-symbols-outlined text-yellow-500 text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-label-bold">4.9</span>
+</div>
+</div>
+<div class="p-6">
+<h3 class="font-headline-md text-headline-md mb-1">Le Coin Sain</h3>
+<div class="flex items-center space-x-2 mb-4">
+<span class="px-3 py-1 bg-gray-100 text-gray-600 rounded-full text-xs font-medium">Sain</span>
+<span class="px-3 py-1 bg-gray-100 text-gray-600 rounded-full text-xs font-medium">Végétarien</span>
+</div>
+<div class="flex justify-between items-center pt-4 border-t border-gray-50">
+<span class="text-label-sm text-on-surface-variant flex items-center">
+<span class="material-symbols-outlined text-sm mr-1">schedule</span> 30-40 min
+                                </span>
+<button class="text-primary-container font-label-bold border-2 border-primary-container px-4 py-1.5 rounded-lg hover:bg-primary-container hover:text-white transition-colors">Commander</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Newsletter / Mobile App Promotion -->
+<section class="max-w-7xl mx-auto px-6 py-24">
+<div class="bg-primary-container rounded-3xl p-12 overflow-hidden relative">
+<div class="relative z-10 grid grid-cols-1 md:grid-cols-2 items-center gap-12">
+<div class="text-white">
+<h2 class="font-headline-lg text-headline-lg mb-6">Mangez mieux, commandez plus vite.</h2>
+<p class="font-body-lg text-body-lg mb-8 opacity-90">Téléchargez notre application mobile pour profiter d'offres exclusives et d'un suivi de commande en temps réel.</p>
+<div class="flex flex-wrap gap-4">
+<button class="bg-on-background text-white px-6 py-3 rounded-xl flex items-center space-x-3 hover:bg-gray-800 transition-colors">
+<span class="material-symbols-outlined">ios</span>
+<div class="text-left">
+<p class="text-[10px] uppercase leading-none">Disponible sur</p>
+<p class="text-lg font-bold leading-none">App Store</p>
+</div>
+</button>
+<button class="bg-on-background text-white px-6 py-3 rounded-xl flex items-center space-x-3 hover:bg-gray-800 transition-colors">
+<span class="material-symbols-outlined">play_store_installed</span>
+<div class="text-left">
+<p class="text-[10px] uppercase leading-none">Disponible sur</p>
+<p class="text-lg font-bold leading-none">Google Play</p>
+</div>
+</button>
+</div>
+</div>
+<div class="hidden md:block">
+<img class="w-full max-w-sm mx-auto drop-shadow-2xl" data-alt="A high-resolution, modern smartphone displaying a sleek food delivery app interface with vibrant food imagery and a clean, user-friendly dashboard. The phone is held by a person in a bright, modern cafe setting in Béjaïa. The lighting is soft and natural, emphasizing the convenience and quality of the digital experience. The color palette reflects the app's brand identity with primary orange accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD90ZGvFLFYHkV_XoxZOmfU4ttXXwp71dghhZOnEhgXeh87nN4R4trykkrLn1WlJnXu1yhLUQ_1qMJY35gM_5j3wBz8QZqUrbuNnBtA1768fV55COivz-tk_YxWuoR-vu3baJ2aTJKiSwfiPpp8BaV4pHBVZvQ1fyO9UAlLGXE7LiZGfA36wPnYAk2VP2PtKYdfhsiQgEkLf7mOi5xgbON0nYqhc-IElwVr3F5aIt24Rqgw3AoSjwfwmk075p_rR5bOMlF80drxBg"/>
+</div>
+</div>
+<!-- Abstract patterns -->
+<div class="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full -translate-y-1/2 translate-x-1/2"></div>
+<div class="absolute bottom-0 left-0 w-48 h-48 bg-white/10 rounded-full translate-y-1/2 -translate-x-1/2"></div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-gray-50 border-t border-gray-200 pt-24 pb-12 mt-24">
+<div class="max-w-7xl mx-auto px-6">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+<div class="col-span-1 md:col-span-1">
+<h2 class="font-black text-2xl text-gray-900 mb-6">Le Plat Béjaïa</h2>
+<p class="font-plus-jakarta text-xs text-gray-500 mb-6 leading-relaxed">
+                        © 2024 Le Plat Béjaïa. La saveur locale livrée chez vous. La première plateforme dédiée à la gastronomie de Béjaïa.
+                    </p>
+<div class="flex space-x-4">
+<a class="w-10 h-10 rounded-full bg-white border border-gray-200 flex items-center justify-center text-gray-400 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-lg">social_leaderboard</span>
+</a>
+<a class="w-10 h-10 rounded-full bg-white border border-gray-200 flex items-center justify-center text-gray-400 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-lg">photo_camera</span>
+</a>
+</div>
+</div>
+<div>
+<h4 class="font-headline-md text-sm uppercase tracking-wider mb-6">Plateforme</h4>
+<ul class="space-y-4">
+<li><a class="font-plus-jakarta text-xs text-gray-500 hover:text-orange-500 underline decoration-orange-500/30 underline-offset-4 transition-all" href="#">À propos</a></li>
+<li><a class="font-plus-jakarta text-xs text-gray-500 hover:text-orange-500 underline decoration-orange-500/30 underline-offset-4 transition-all" href="#">Devenir Partenaire</a></li>
+<li><a class="font-plus-jakarta text-xs text-gray-500 hover:text-orange-500 underline decoration-orange-500/30 underline-offset-4 transition-all" href="#">Centre d'aide</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-headline-md text-sm uppercase tracking-wider mb-6">Légal</h4>
+<ul class="space-y-4">
+<li><a class="font-plus-jakarta text-xs text-gray-500 hover:text-orange-500 underline decoration-orange-500/30 underline-offset-4 transition-all" href="#">Confidentialité</a></li>
+<li><a class="font-plus-jakarta text-xs text-gray-500 hover:text-orange-500 underline decoration-orange-500/30 underline-offset-4 transition-all" href="#">Conditions Générales</a></li>
+<li><a class="font-plus-jakarta text-xs text-gray-500 hover:text-orange-500 underline decoration-orange-500/30 underline-offset-4 transition-all" href="#">Cookies</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-headline-md text-sm uppercase tracking-wider mb-6">Quartiers desservis</h4>
+<ul class="space-y-2">
+<li class="text-xs text-gray-500">Ihaddaden</li>
+<li class="text-xs text-gray-500">Iri n'Djama</li>
+<li class="text-xs text-gray-500">Targa Ouzemour</li>
+<li class="text-xs text-gray-500">Sidi Ahmed</li>
+</ul>
+</div>
+</div>
+<div class="pt-8 border-t border-gray-200 flex flex-col md:flex-row justify-between items-center">
+<p class="text-[10px] text-gray-400 font-plus-jakarta mb-4 md:mb-0">Fabriqué avec passion pour la gastronomie de Bougie.</p>
+<div class="flex space-x-6">
+<img class="h-6 grayscale opacity-50" data-alt="A clean, professional display of secure payment icons including credit cards and local mobile payment options, styled with a minimalist and trustworthy aesthetic. The presentation is sleek and modern, integrating seamlessly into a high-end UI design for a financial transaction context." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBuOM24GiV6MMaaKSWSWXV4ZYL3wZs-14IF2suOjkWP3rewlG6in0EQmzPbgwamGX_LxhMioad5fy5xGE3L6qxb1qM9kzNcwv5Wck4F5K6hIKh6bEXWgKMnvcrNsu9MXEMsm5xGhD3A9WFmNI3jbBaJIM9tl2RmybS5D5ZXhPSVdrIhCLGp5a_FYeQHV7v3kxy6I0Pa6quuoVktO16PE1NYpAOMYAeBl2Jbr010nJzdEkPz5aXc3thR-WxSNoTfpVep_4ZvQSYpiw"/>
+</div>
+</div>
+</div>
+</footer>
+<script src="js/acc.js"></script>
+</body></html>

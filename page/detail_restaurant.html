@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Be+Vietnam+Pro:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "error-container": "#ffdad6",
+                    "on-tertiary-fixed-variant": "#00497b",
+                    "on-tertiary-fixed": "#001d35",
+                    "surface-bright": "#fff8f6",
+                    "outline-variant": "#e2bfb0",
+                    "secondary-container": "#db313f",
+                    "background": "#fff8f6",
+                    "inverse-on-surface": "#ffede6",
+                    "secondary": "#b7102a",
+                    "surface-container-highest": "#f8ddd2",
+                    "on-tertiary-container": "#003357",
+                    "primary-fixed": "#ffdbcc",
+                    "error": "#ba1a1a",
+                    "inverse-surface": "#3d2d26",
+                    "outline": "#8e7164",
+                    "surface-tint": "#a04100",
+                    "primary-container": "#ff6b00",
+                    "on-secondary-container": "#fffbff",
+                    "tertiary-fixed": "#d0e4ff",
+                    "surface": "#fff8f6",
+                    "surface-container-high": "#fee3d8",
+                    "inverse-primary": "#ffb693",
+                    "on-background": "#261812",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container-low": "#fff1eb",
+                    "tertiary-container": "#059eff",
+                    "primary": "#a04100",
+                    "secondary-fixed-dim": "#ffb3b1",
+                    "on-surface-variant": "#5a4136",
+                    "tertiary-fixed-dim": "#9ccaff",
+                    "on-error": "#ffffff",
+                    "on-surface": "#261812",
+                    "tertiary": "#0062a1",
+                    "secondary-fixed": "#ffdad8",
+                    "on-secondary": "#ffffff",
+                    "on-primary-fixed": "#351000",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-fixed-variant": "#92001c",
+                    "on-error-container": "#93000a",
+                    "surface-container": "#ffeae1",
+                    "on-primary": "#ffffff",
+                    "surface-dim": "#efd5ca",
+                    "on-secondary-fixed": "#410007",
+                    "primary-fixed-dim": "#ffb693",
+                    "on-primary-fixed-variant": "#7a3000",
+                    "on-primary-container": "#572000",
+                    "surface-variant": "#f8ddd2"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "md": "16px",
+                    "lg": "24px",
+                    "unit": "4px",
+                    "xs": "4px",
+                    "sm": "8px",
+                    "xl": "48px",
+                    "container-max": "1280px",
+                    "gutter": "24px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "label-sm": ["Be Vietnam Pro"],
+                    "body-md": ["Be Vietnam Pro"],
+                    "body-lg": ["Be Vietnam Pro"],
+                    "headline-lg": ["Plus Jakarta Sans"],
+                    "headline-xl": ["Plus Jakarta Sans"],
+                    "label-bold": ["Be Vietnam Pro"]
+            },
+            "fontSize": {
+                    "headline-md": ["24px", {"lineHeight": "1.4", "fontWeight": "700"}],
+                    "label-sm": ["12px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                    "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.3", "fontWeight": "700"}],
+                    "headline-xl": ["40px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "label-bold": ["14px", {"lineHeight": "1.2", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-background font-body-md text-on-background">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 border-b bg-white/80 dark:bg-gray-900/80 backdrop-blur-md border-gray-100 dark:border-gray-800 shadow-sm">
+<div class="flex justify-between items-center px-6 py-4 max-w-7xl mx-auto">
+<div class="text-2xl font-black italic text-orange-600 dark:text-orange-500 tracking-tighter">Le Plat Béjaïa</div>
+<nav class="hidden md:flex items-center gap-8 font-plus-jakarta text-sm font-semibold">
+<a class="text-orange-600 dark:text-orange-500 border-b-2 border-orange-600 pb-1" href="#">Explorer</a>
+<a class="text-gray-600 dark:text-gray-400 hover:text-orange-500 transition-colors" href="#">Commandes</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="p-2 hover:bg-gray-50 dark:hover:bg-gray-800 rounded-lg transition-all active:scale-95 duration-200">
+<span class="material-symbols-outlined text-gray-700">shopping_cart</span>
+</button>
+<button class="p-2 hover:bg-gray-50 dark:hover:bg-gray-800 rounded-lg transition-all active:scale-95 duration-200">
+<span class="material-symbols-outlined text-gray-700">person</span>
+</button>
+</div>
+</div>
+</header>
+<main class="pt-20">
+<!-- Hero Section -->
+<section class="relative w-full h-[400px] overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent z-10"></div>
+<img alt="Restaurant Gourmet Béjaïa" class="w-full h-full object-cover" data-alt="A sprawling, high-angle interior shot of a luxurious Mediterranean restaurant in Béjaïa with warm ambient lighting. The scene features wooden textures, lush green plants, and a vibrant orange sunset glowing through large windows, creating a cozy and welcoming atmosphere. The visual style is premium and energetic, with sharp focus on elegantly set tables and stone architecture." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAoq_A7lmD1PzCHJJogrLUUMscIzJqVCL9pEuiVBOP_UFdNgVGeRGLYBkl41G8kt264vKW7lK3yMawjUoujUp4VZifhCDuqRbu9glqCTbA4RHSjFFmClYBcFSb-w724xwx6i8h2-SZLDeqk6PsMlIpqRmA-mlNIDTg4Tv6vGU9mEk6ZhJcwvRGdevSb04V1VD6B_slTR9O36fZsxs9ttYxjFlkJizwtRT9fW2ErVKPgo7ugDdJzXyxr4_748zvtA17gE6fzCCAtjg"/>
+<div class="absolute bottom-0 left-0 w-full z-20 pb-lg">
+<div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row md:items-end justify-between gap-md">
+<div class="text-white">
+<div class="flex items-center gap-sm mb-sm">
+<span class="bg-primary px-3 py-1 rounded-full text-white font-label-bold text-label-sm">OUVERT</span>
+<div class="flex items-center gap-xs text-yellow-400">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-white font-label-bold">4.8 (120+ avis)</span>
+</div>
+</div>
+<h1 class="font-headline-xl text-headline-xl" id="restaurantName">Le Gourmet de Béjaïa</h1>
+<p class="text-white/80 font-body-lg mt-xs" id="restaurantCategory">Spécialités Traditionnelles &amp; Méditerranéennes</p>
+</div>
+<div class="flex flex-col items-start md:items-end text-white/90 gap-xs">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined">schedule</span>
+<span class="font-label-bold">09:00 - 23:00</span>
+</div>
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined">location_on</span>
+<span class="font-label-bold" id="restaurantAddress">Boulevard de la Liberté, Béjaïa</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<div class="max-w-7xl mx-auto px-6 py-lg">
+<div class="flex flex-col lg:flex-row gap-lg">
+<!-- Category Sidebar -->
+<aside class="lg:w-64 flex-shrink-0">
+<div class="sticky top-28 bg-white dark:bg-gray-900 rounded-xl p-md shadow-sm border border-gray-100 dark:border-gray-800">
+<h3 class="font-headline-md text-headline-md mb-md">Menu</h3>
+<nav class="flex flex-col gap-sm">
+<button class="flex items-center gap-sm p-3 rounded-lg bg-orange-50 dark:bg-orange-900/20 text-orange-600 dark:text-orange-400 font-label-bold border-r-4 border-orange-600 transition-all">
+<span class="material-symbols-outlined">restaurant_menu</span>
+                                Entrées
+                            </button>
+<button class="flex items-center gap-sm p-3 rounded-lg text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800 transition-all">
+<span class="material-symbols-outlined">flatware</span>
+                                Plats principaux
+                            </button>
+<button class="flex items-center gap-sm p-3 rounded-lg text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800 transition-all">
+<span class="material-symbols-outlined">icecream</span>
+                                Desserts
+                            </button>
+<button class="flex items-center gap-sm p-3 rounded-lg text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800 transition-all">
+<span class="material-symbols-outlined">local_bar</span>
+                                Boissons
+                            </button>
+</nav>
+</div>
+</aside>
+<!-- Content Area -->
+<div class="flex-grow">
+<!-- Category Section: Entrées -->
+<div class="mb-xl scroll-mt-28" id="menu-entrees">
+<div class="flex items-center justify-between mb-md">
+<h2 class="font-headline-lg text-headline-lg border-l-4 border-orange-600 pl-4">Entrées</h2>
+<span class="text-gray-400 font-label-bold" id="count-entrees">12 articles</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-md" id="content-entrees">
+<!-- Dish Card 1 -->
+<div class="bg-white dark:bg-gray-900 rounded-xl overflow-hidden shadow-[0px_4px_20px_0px_rgba(160,65,0,0.05)] hover:shadow-[0px_8px_24px_0px_rgba(160,65,0,0.1)] transition-all group border border-gray-100 dark:border-gray-800">
+<div class="h-48 relative overflow-hidden">
+<img alt="Bourek Traditionnel" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A gourmet presentation of traditional Algerian Bourek served on a rustic ceramic plate. The lighting is soft and natural, emphasizing the golden-brown crispy texture of the pastry. Surrounded by fresh lemon wedges and vibrant green parsley on a clean white tablecloth, evoking a fresh and appetizing mood in a high-end restaurant setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDJAh7kmOUV_tfr7bYI6w2DZ9QtymgQRWt4AqiAHWdkFgRd5hcuDfnFYQuIgQhJRjBuPvpEjG3-pDeAi85RedI_tMcQAbt7ch-QudzBBgi-cL6wGp7sefnTKkkcqvZbL5YMYPAmGW2SWoPVE8Md840UGIgfNnXEYfxnrrGYiPRZywa3p7BPFgpcnxeGDpTmh3ha_20fI5_1dMEARs9jIVMkhBANEJ4YZFypN7Dt3rMWPmY__nKYbebkEO3591yQxG5vgvQJzeEROA"/>
+<span class="absolute top-3 left-3 bg-red-600 text-white text-xs font-bold px-2 py-1 rounded">POPULAIRE</span>
+</div>
+<div class="p-md">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-md text-[18px]">Bourek Traditionnel</h3>
+<span class="font-label-bold text-orange-600">450 DA</span>
+</div>
+<p class="text-gray-500 dark:text-gray-400 font-body-md text-sm line-clamp-2 mb-md">Feuilles de bricks croustillantes farcies à la viande hachée, persil et épices locales.</p>
+<button class="w-full bg-primary hover:bg-primary-container text-white py-2 rounded-lg font-label-bold flex items-center justify-center gap-2 transition-colors active:scale-95">
+<span class="material-symbols-outlined text-[20px]">add_shopping_cart</span>
+                                        Ajouter au panier
+                                    </button>
+</div>
+</div>
+<!-- Dish Card 2 -->
+<div class="bg-white dark:bg-gray-900 rounded-xl overflow-hidden shadow-[0px_4px_20px_0px_rgba(160,65,0,0.05)] hover:shadow-[0px_8px_24px_0px_rgba(160,65,0,0.1)] transition-all group border border-gray-100 dark:border-gray-800">
+<div class="h-48 relative overflow-hidden">
+<img alt="Salade Composée" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A vibrant and colorful Mediterranean salad with fresh tomatoes, cucumbers, olives, and feta cheese, drizzled with premium olive oil. The lighting is bright and high-key, highlighting the freshness of the vegetables. The visual style is clean and energetic, with a focus on healthy and appetising ingredients in a modern light-mode UI context." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDm3mg4voud0hKXTtPgVZfbiB_uWIkIsGUiztE3qsbZRcYDgSdz2r3IdvWd5aiHCDA7JPyCXoYa2rE8rGXf3sit-Euu3R4LR9kgrBYFz4NxYwPh1jMnfZYLKRfmHeKwkeL4sJt1cIAuUgbB6z-YzrMLlKdP2EmFsYkkOtRuP9CxUEZK24lNE2MFemYZkLrzXZJnkyhdDjkcwDNYooZsq48BR2mKqUJJE1Y4gegl0jDi_6f1F8SWZZj9WVXuXuQZBMpkmFq342fhWQ"/>
+</div>
+<div class="p-md">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-md text-[18px]">Salade Méditerranéenne</h3>
+<span class="font-label-bold text-orange-600">350 DA</span>
+</div>
+<p class="text-gray-500 dark:text-gray-400 font-body-md text-sm line-clamp-2 mb-md">Légumes frais de saison, olives de Béjaïa et huile d'olive extra vierge locale.</p>
+<button class="w-full bg-primary hover:bg-primary-container text-white py-2 rounded-lg font-label-bold flex items-center justify-center gap-2 transition-colors active:scale-95">
+<span class="material-symbols-outlined text-[20px]">add_shopping_cart</span>
+                                        Ajouter au panier
+                                    </button>
+</div>
+</div>
+<!-- Dish Card 3 -->
+<div class="bg-white dark:bg-gray-900 rounded-xl overflow-hidden shadow-[0px_4px_20px_0px_rgba(160,65,0,0.05)] hover:shadow-[0px_8px_24px_0px_rgba(160,65,0,0.1)] transition-all group border border-gray-100 dark:border-gray-800">
+<div class="h-48 relative overflow-hidden">
+<img alt="Chorba Frik" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A warm bowl of traditional Chorba Frik, a thick Algerian tomato-based soup with crushed wheat and tender meat. The scene is illuminated by soft, warm golden lighting, creating a comforting and homey feel. The bowl is garnished with fresh cilantro and served on a dark stone surface, emphasizing the vibrant red color of the soup." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCRmC3T1XFKw6EaK8jAtBT6c7BzdCtH_pkxPJZa-wb62YdiJe0fP4LhzOyUdw2xYxwWd88oGJzMJo21EUDyULgp0ZNtBtK6e3hXeTeNGe_utkBCjP4OILpYIMale3-DGqMUonghVPU73CvSxrf9JfLLkI4gJklpvaH534AUF3zKRdOwuwNm15xM0F-vdAccrhMHRyXtjWTKZzMXYksFr2WItffi_xBgkIkeHPQq9xvuhCpPRDg8PngZlKEl5cG00UjRn6V8ZHnzBw"/>
+</div>
+<div class="p-md">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-md text-[18px]">Chorba Frik</h3>
+<span class="font-label-bold text-orange-600">500 DA</span>
+</div>
+<p class="text-gray-500 dark:text-gray-400 font-body-md text-sm line-clamp-2 mb-md">Soupe traditionnelle au blé concassé, agneau et herbes aromatiques fraîches.</p>
+<button class="w-full bg-primary hover:bg-primary-container text-white py-2 rounded-lg font-label-bold flex items-center justify-center gap-2 transition-colors active:scale-95">
+<span class="material-symbols-outlined text-[20px]">add_shopping_cart</span>
+                                        Ajouter au panier
+                                    </button>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Category Section: Plats principaux -->
+<div class="mb-xl scroll-mt-28" id="menu-plats">
+<div class="flex items-center justify-between mb-md">
+<h2 class="font-headline-lg text-headline-lg border-l-4 border-orange-600 pl-4">Plats principaux</h2>
+<span class="text-gray-400 font-label-bold" id="count-plats">0 article</span>
+</div>
+<div class="bg-white dark:bg-gray-900 rounded-xl p-md border border-gray-100 dark:border-gray-800 text-gray-500 dark:text-gray-400" id="content-plats">
+                            Aucun plat principal n'est disponible pour le moment.
+                        </div>
+</div>
+
+<!-- Category Section: Desserts -->
+<div class="mb-xl scroll-mt-28" id="menu-desserts">
+<div class="flex items-center justify-between mb-md">
+<h2 class="font-headline-lg text-headline-lg border-l-4 border-orange-600 pl-4">Desserts</h2>
+<span class="text-gray-400 font-label-bold" id="count-desserts">0 article</span>
+</div>
+<div class="bg-white dark:bg-gray-900 rounded-xl p-md border border-gray-100 dark:border-gray-800 text-gray-500 dark:text-gray-400" id="content-desserts">
+                            Aucun dessert n'est disponible pour le moment.
+                        </div>
+</div>
+
+<!-- Category Section: Boissons -->
+<div class="mb-xl scroll-mt-28" id="menu-boissons">
+<div class="flex items-center justify-between mb-md">
+<h2 class="font-headline-lg text-headline-lg border-l-4 border-orange-600 pl-4">Boissons</h2>
+<span class="text-gray-400 font-label-bold" id="count-boissons">0 article</span>
+</div>
+<div class="bg-white dark:bg-gray-900 rounded-xl p-md border border-gray-100 dark:border-gray-800 text-gray-500 dark:text-gray-400" id="content-boissons">
+                            Aucune boisson n'est disponible pour le moment.
+                        </div>
+</div>
+
+<!-- Reviews Section -->
+<section class="mt-xl border-t border-gray-100 dark:border-gray-800 pt-xl">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-md mb-lg">
+<div>
+<h2 class="font-headline-lg text-headline-lg">Avis des clients</h2>
+<p class="text-gray-500 font-body-md">Basé sur 124 expériences vécues</p>
+</div>
+<button class="bg-white border-2 border-primary text-primary px-6 py-2 rounded-lg font-label-bold hover:bg-orange-50 transition-colors">
+                                Laisser un avis
+                            </button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+<!-- Review 1 -->
+<div class="bg-surface-container-low p-6 rounded-xl border border-gray-100 dark:border-gray-800">
+<div class="flex justify-between items-start mb-md">
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 rounded-full bg-orange-100 flex items-center justify-center text-orange-600 font-bold">SM</div>
+<div>
+<p class="font-label-bold">Samy M.</p>
+<p class="text-xs text-gray-400">Il y a 2 jours</p>
+</div>
+</div>
+<div class="flex text-yellow-400">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+<p class="text-on-surface-variant font-body-md">Excellent ! Le Bourek était croustillant et la livraison très rapide sur Tichy. Je recommande vivement.</p>
+</div>
+<!-- Review 2 -->
+<div class="bg-surface-container-low p-6 rounded-xl border border-gray-100 dark:border-gray-800">
+<div class="flex justify-between items-start mb-md">
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 font-bold">LY</div>
+<div>
+<p class="font-label-bold">Lamia Y.</p>
+<p class="text-xs text-gray-400">Il y a une semaine</p>
+</div>
+</div>
+<div class="flex text-yellow-400">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]">star</span>
+</div>
+</div>
+<p class="text-on-surface-variant font-body-md">La Chorba est une merveille, le goût est comme à la maison. Un petit bémol sur l'emballage de la salade qui fuyait un peu.</p>
+</div>
+</div>
+</section>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full py-12 px-6 border-t mt-24 bg-gray-50 dark:bg-gray-900 border-gray-200 dark:border-gray-800">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-8 max-w-7xl mx-auto">
+<div class="col-span-1 md:col-span-1">
+<div class="font-black text-xl text-gray-900 dark:white mb-4">Le Plat Béjaïa</div>
+<p class="font-plus-jakarta text-xs text-gray-500 dark:text-gray-400 leading-relaxed">
+                    © 2024 Le Plat Béjaïa. La saveur locale livrée chez vous. La référence culinaire à la perle de la Méditerranée.
+                </p>
+</div>
+<div>
+<h4 class="font-label-bold mb-4">Liens Utiles</h4>
+<div class="flex flex-col gap-2 font-plus-jakarta text-xs text-gray-500 dark:text-gray-400">
+<a class="hover:text-orange-500 transition-all underline decoration-orange-500/30 underline-offset-4" href="#">À propos</a>
+<a class="hover:text-orange-500 transition-all underline decoration-orange-500/30 underline-offset-4" href="#">Devenir Partenaire</a>
+<a class="hover:text-orange-500 transition-all underline decoration-orange-500/30 underline-offset-4" href="#">Centre d'aide</a>
+</div>
+</div>
+<div>
+<h4 class="font-label-bold mb-4">Légal</h4>
+<div class="flex flex-col gap-2 font-plus-jakarta text-xs text-gray-500 dark:text-gray-400">
+<a class="hover:text-orange-500 transition-all underline decoration-orange-500/30 underline-offset-4" href="#">Confidentialité</a>
+<a class="hover:text-orange-500 transition-all underline decoration-orange-500/30 underline-offset-4" href="#">Conditions Générales</a>
+</div>
+</div>
+<div>
+<h4 class="font-label-bold mb-4">Télécharger l'App</h4>
+<div class="flex flex-col gap-3">
+<div class="bg-black text-white px-4 py-2 rounded-lg flex items-center gap-3 cursor-pointer hover:bg-gray-800 transition-colors">
+<span class="material-symbols-outlined">shop_two</span>
+<div class="leading-none">
+<p class="text-[10px] opacity-70">DISPONIBLE SUR</p>
+<p class="text-sm font-bold">Google Play</p>
+</div>
+</div>
+<div class="bg-black text-white px-4 py-2 rounded-lg flex items-center gap-3 cursor-pointer hover:bg-gray-800 transition-colors">
+<span class="material-symbols-outlined">ios</span>
+<div class="leading-none">
+<p class="text-[10px] opacity-70">DISPONIBLE SUR</p>
+<p class="text-sm font-bold">App Store</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</footer>
+<script src="../js/route_guard.js"></script>
+<script src="../js/api.js"></script>
+<script src="../js/detail_restaurant.js"></script>
+<script src="../js/acc.js"></script>
+</body></html>

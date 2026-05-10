@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+
+<html lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Be+Vietnam+Pro:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "error-container": "#ffdad6",
+                    "on-tertiary-fixed-variant": "#00497b",
+                    "on-tertiary-fixed": "#001d35",
+                    "surface-bright": "#fff8f6",
+                    "outline-variant": "#e2bfb0",
+                    "secondary-container": "#db313f",
+                    "background": "#fff8f6",
+                    "inverse-on-surface": "#ffede6",
+                    "secondary": "#b7102a",
+                    "surface-container-highest": "#f8ddd2",
+                    "on-tertiary-container": "#003357",
+                    "primary-fixed": "#ffdbcc",
+                    "error": "#ba1a1a",
+                    "inverse-surface": "#3d2d26",
+                    "outline": "#8e7164",
+                    "surface-tint": "#a04100",
+                    "primary-container": "#ff6b00",
+                    "on-secondary-container": "#fffbff",
+                    "tertiary-fixed": "#d0e4ff",
+                    "surface": "#fff8f6",
+                    "surface-container-high": "#fee3d8",
+                    "inverse-primary": "#ffb693",
+                    "on-background": "#261812",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container-low": "#fff1eb",
+                    "tertiary-container": "#059eff",
+                    "primary": "#a04100",
+                    "secondary-fixed-dim": "#ffb3b1",
+                    "on-surface-variant": "#5a4136",
+                    "tertiary-fixed-dim": "#9ccaff",
+                    "on-error": "#ffffff",
+                    "on-surface": "#261812",
+                    "tertiary": "#0062a1",
+                    "secondary-fixed": "#ffdad8",
+                    "on-secondary": "#ffffff",
+                    "on-primary-fixed": "#351000",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-fixed-variant": "#92001c",
+                    "on-error-container": "#93000a",
+                    "surface-container": "#ffeae1",
+                    "on-primary": "#ffffff",
+                    "surface-dim": "#efd5ca",
+                    "on-secondary-fixed": "#410007",
+                    "primary-fixed-dim": "#ffb693",
+                    "on-primary-fixed-variant": "#7a3000",
+                    "on-primary-container": "#572000",
+                    "surface-variant": "#f8ddd2"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "md": "16px",
+                    "lg": "24px",
+                    "unit": "4px",
+                    "xs": "4px",
+                    "sm": "8px",
+                    "xl": "48px",
+                    "container-max": "1280px",
+                    "gutter": "24px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "label-sm": ["Be Vietnam Pro"],
+                    "body-md": ["Be Vietnam Pro"],
+                    "body-lg": ["Be Vietnam Pro"],
+                    "headline-lg": ["Plus Jakarta Sans"],
+                    "headline-xl": ["Plus Jakarta Sans"],
+                    "label-bold": ["Be Vietnam Pro"]
+            },
+            "fontSize": {
+                    "headline-md": ["24px", {"lineHeight": "1.4", "fontWeight": "700"}],
+                    "label-sm": ["12px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                    "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.3", "fontWeight": "700"}],
+                    "headline-xl": ["40px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "label-bold": ["14px", {"lineHeight": "1.2", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .shadow-level-1 { box-shadow: 0 4px 20px rgba(160, 65, 0, 0.05); }
+        .shadow-level-2 { box-shadow: 0 8px 24px rgba(160, 65, 0, 0.1); }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md antialiased">
+<!-- TopNavBar Shell -->
+<nav class="fixed top-0 w-full z-50 border-b border-gray-100 bg-white/80 backdrop-blur-md shadow-sm">
+<div class="flex justify-between items-center px-6 py-4 max-w-7xl mx-auto">
+<div class="text-2xl font-black italic text-orange-600 tracking-tighter">Le Plat Béjaïa</div>
+<div class="hidden md:flex items-center space-x-8 font-plus-jakarta text-sm font-semibold">
+<a class="text-gray-600 hover:text-orange-500 transition-colors" href="#">Explorer</a>
+<a class="text-gray-600 hover:text-orange-500 transition-colors" href="#">Commandes</a>
+</div>
+<div class="flex items-center space-x-4">
+<button class="p-2 text-gray-600 hover:bg-gray-50 rounded-lg transition-all active:scale-95 duration-200">
+<span class="material-symbols-outlined" data-icon="shopping_cart">shopping_cart</span>
+</button>
+<button class="flex items-center space-x-2 p-2 text-orange-600 border-b-2 border-orange-600 pb-1 font-semibold">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+</button>
+</div>
+</div>
+</nav>
+<main class="pt-32 pb-24 px-6 max-w-5xl mx-auto">
+<header class="mb-12">
+<h1 class="font-headline-xl text-headline-xl text-on-surface">Mon Profil</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-2">Gérez vos informations personnelles et vos préférences de sécurité.</p>
+</header>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+<!-- Sidebar Navigation (Contextual Settings Menu) -->
+<aside class="md:col-span-4">
+<div class="bg-surface-container-lowest rounded-xl p-md shadow-level-1 space-y-2">
+<button class="w-full flex items-center space-x-3 px-4 py-3 rounded-lg bg-orange-50 text-orange-600 font-bold border-r-4 border-orange-600 transition-all">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-bold text-label-bold">Informations personnelles</span>
+</button>
+<button class="w-full flex items-center space-x-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-low transition-all">
+<span class="material-symbols-outlined" data-icon="location_on">location_on</span>
+<span class="font-label-bold text-label-bold">Adresses de livraison</span>
+</button>
+<button class="w-full flex items-center space-x-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-low transition-all">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="font-label-bold text-label-bold">Notifications</span>
+</button>
+<button class="w-full flex items-center space-x-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-low transition-all">
+<span class="material-symbols-outlined" data-icon="credit_card">credit_card</span>
+<span class="font-label-bold text-label-bold">Moyens de paiement</span>
+</button>
+<div class="pt-4 mt-4 border-t border-outline-variant">
+<button class="w-full flex items-center space-x-3 px-4 py-3 rounded-lg text-secondary hover:bg-error-container transition-all">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-label-bold text-label-bold">Se déconnecter</span>
+</button>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<div class="md:col-span-8 space-y-8">
+<!-- Personal Info Card -->
+<section class="bg-surface-container-lowest rounded-xl p-lg shadow-level-1 scroll-mt-28" id="profile-info">
+<div class="flex items-center space-x-4 mb-8">
+<div class="relative w-20 h-20 rounded-full overflow-hidden border-4 border-surface-container-high">
+<img class="w-full h-full object-cover" data-alt="A close-up professional portrait of a smiling North African man in a bright, modern office setting. The lighting is soft and warm, reflecting a welcoming and professional atmosphere with a shallow depth of field. The image is crisp and clean, aligning with a high-end corporate lifestyle aesthetic featuring warm orange and white tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAB7aUXKqsX66A0mTkQ0ZxfQQXjcLJ2j53-6agPpxGCTFhfZ-nknTpsElsehkXTmzAbKS8E8b4PQhkAra3ECjVBTqDM3KvlD8bq6lfD-ZaPKZ1G6Vq6UM22WMYzk5ZmXqQQC5piOrKtJNJMxwKQwF-EAeW-Dpz-UFcjVQQyVys2fBdjiYxD84rBGOwRqWjOV5eKQEEnGG-1CVi8CRUObuSlhrz7J368xLGQmXw6_dBNiTWjgySZ_WTkDUKrZ-hdTH87fXymAvSrRg"/>
+<button class="absolute bottom-0 right-0 bg-primary-container text-white p-1 rounded-full shadow-lg">
+<span class="material-symbols-outlined text-sm" data-icon="edit">edit</span>
+</button>
+</div>
+<div>
+<h2 class="font-headline-md text-headline-md">Informations générales</h2>
+<p class="text-on-surface-variant text-label-sm">Modifiez vos coordonnées de contact.</p>
+</div>
+</div>
+<form class="space-y-6">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="space-y-2">
+<label class="font-label-bold text-label-bold block">Nom complet</label>
+<input class="w-full px-4 py-3 rounded-lg bg-surface-container-low border border-outline-variant focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-all outline-none" type="text" value="Anis Ait-Saadi"/>
+</div>
+<div class="space-y-2">
+<label class="font-label-bold text-label-bold block">Téléphone</label>
+<input class="w-full px-4 py-3 rounded-lg bg-surface-container-low border border-outline-variant focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-all outline-none" type="tel" value="+213 555 12 34 56"/>
+</div>
+</div>
+<div class="space-y-2">
+<label class="font-label-bold text-label-bold block">Email</label>
+<input class="w-full px-4 py-3 rounded-lg bg-surface-container-low border border-outline-variant focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-all outline-none" type="email" value="anis.as@example.com"/>
+</div>
+<div class="flex justify-end">
+<button class="bg-primary-container text-white px-8 py-3 rounded-lg font-label-bold shadow-level-1 hover:shadow-level-2 active:scale-95 transition-all" type="submit">
+                                Enregistrer les modifications
+                            </button>
+</div>
+</form>
+</section>
+
+<!-- Addresses Card -->
+<section class="bg-surface-container-lowest rounded-xl p-lg shadow-level-1 scroll-mt-28" id="profile-addresses">
+<h2 class="font-headline-md text-headline-md mb-2">Adresses de livraison</h2>
+<p class="text-on-surface-variant text-label-sm">Ajoutez et gérez vos adresses de livraison.</p>
+<div class="mt-6 bg-surface-container-low rounded-lg p-md text-on-surface-variant">
+                            Fonctionnalité à venir.
+                        </div>
+</section>
+
+<!-- Notifications Card -->
+<section class="bg-surface-container-lowest rounded-xl p-lg shadow-level-1 scroll-mt-28" id="profile-notifications">
+<h2 class="font-headline-md text-headline-md mb-2">Notifications</h2>
+<p class="text-on-surface-variant text-label-sm">Choisissez les alertes que vous souhaitez recevoir.</p>
+<div class="mt-6 bg-surface-container-low rounded-lg p-md text-on-surface-variant">
+                            Fonctionnalité à venir.
+                        </div>
+</section>
+
+<!-- Payments Card -->
+<section class="bg-surface-container-lowest rounded-xl p-lg shadow-level-1 scroll-mt-28" id="profile-payments">
+<h2 class="font-headline-md text-headline-md mb-2">Moyens de paiement</h2>
+<p class="text-on-surface-variant text-label-sm">Gérez vos moyens de paiement enregistrés.</p>
+<div class="mt-6 bg-surface-container-low rounded-lg p-md text-on-surface-variant">
+                            Fonctionnalité à venir.
+                        </div>
+</section>
+<!-- Security / Password Card -->
+<section class="bg-surface-container-lowest rounded-xl p-lg shadow-level-1 scroll-mt-28" id="profile-security">
+<h2 class="font-headline-md text-headline-md mb-2">Sécurité</h2>
+<p class="text-on-surface-variant text-label-sm mb-8">Mettez à jour votre mot de passe pour protéger votre compte.</p>
+<form class="space-y-6">
+<div class="space-y-2">
+<label class="font-label-bold text-label-bold block">Mot de passe actuel</label>
+<input class="w-full px-4 py-3 rounded-lg bg-surface-container-low border border-outline-variant focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-all outline-none" placeholder="••••••••" type="password"/>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="space-y-2">
+<label class="font-label-bold text-label-bold block">Nouveau mot de passe</label>
+<input class="w-full px-4 py-3 rounded-lg bg-surface-container-low border border-outline-variant focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-all outline-none" placeholder="••••••••" type="password"/>
+</div>
+<div class="space-y-2">
+<label class="font-label-bold text-label-bold block">Confirmer le mot de passe</label>
+<input class="w-full px-4 py-3 rounded-lg bg-surface-container-low border border-outline-variant focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-all outline-none" placeholder="••••••••" type="password"/>
+</div>
+</div>
+<div class="flex justify-end">
+<button class="border-2 border-primary-container text-primary-container px-8 py-3 rounded-lg font-label-bold hover:bg-orange-50 active:scale-95 transition-all" type="submit">
+                                Changer le mot de passe
+                            </button>
+</div>
+</form>
+</section>
+<!-- Danger Zone -->
+<section class="bg-error-container/20 rounded-xl p-lg border border-error/20 scroll-mt-28" id="profile-danger">
+<div class="flex items-start space-x-4">
+<div class="p-2 bg-error-container rounded-lg">
+<span class="material-symbols-outlined text-error" data-icon="warning">warning</span>
+</div>
+<div class="flex-1">
+<h2 class="font-label-bold text-label-bold text-on-error-container uppercase tracking-wider mb-1">Zone de danger</h2>
+<p class="text-on-surface-variant text-body-md mb-6">Une fois votre compte supprimé, toutes vos données de commandes et vos favoris seront définitivement perdus. Cette action est irréversible.</p>
+<button class="bg-secondary text-white px-6 py-3 rounded-lg font-label-bold hover:bg-red-700 active:scale-95 transition-all">
+                                Supprimer mon compte
+                            </button>
+</div>
+</div>
+</section>
+</div>
+</div>
+</main>
+<!-- Footer Shell -->
+<footer class="w-full py-12 px-6 border-t border-gray-200 bg-gray-50 mt-24">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-8 max-w-7xl mx-auto">
+<div class="md:col-span-1">
+<div class="font-black text-xl text-gray-900 mb-4">Le Plat Béjaïa</div>
+<p class="font-plus-jakarta text-xs text-gray-500">© 2024 Le Plat Béjaïa. La saveur locale livrée chez vous.</p>
+</div>
+<div>
+<h4 class="font-label-bold text-on-surface mb-4">Navigation</h4>
+<ul class="space-y-2 font-plus-jakarta text-xs text-gray-500">
+<li><a class="hover:text-orange-500 underline decoration-orange-500/30 underline-offset-4" href="#">À propos</a></li>
+<li><a class="hover:text-orange-500 underline decoration-orange-500/30 underline-offset-4" href="#">Devenir Partenaire</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-label-bold text-on-surface mb-4">Support</h4>
+<ul class="space-y-2 font-plus-jakarta text-xs text-gray-500">
+<li><a class="hover:text-orange-500 underline decoration-orange-500/30 underline-offset-4" href="#">Centre d'aide</a></li>
+<li><a class="hover:text-orange-500 underline decoration-orange-500/30 underline-offset-4" href="#">Confidentialité</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-label-bold text-on-surface mb-4">Contact</h4>
+<ul class="space-y-2 font-plus-jakarta text-xs text-gray-500">
+<li><a class="hover:text-orange-500 underline decoration-orange-500/30 underline-offset-4" href="#">Conditions Générales</a></li>
+<li class="flex space-x-4 mt-4">
+<span class="material-symbols-outlined text-orange-600" data-icon="mail">mail</span>
+<span class="material-symbols-outlined text-orange-600" data-icon="phone">phone</span>
+</li>
+</ul>
+</div>
+</div>
+</footer>
+<script src="../js/route_guard.js"></script>
+<script src="../js/acc.js"></script>
+<script src="../js/profile_clients.js"></script>
+</body></html>
