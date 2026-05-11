@@ -5,10 +5,13 @@ import { SignJWT, jwtVerify } from "jose";
 import bcrypt from "bcryptjs";
 import { findUserByEmail } from "@/lib/queries";
 
-if (!process.env.JWT_SECRET) {
-  throw new Error("JWT_SECRET manquant — définir dans .env.local");
-}
-const JWT_SECRET = new TextEncoder().encode(process.env.JWT_SECRET);
+const getJwtSecret = () => {
+  if (!process.env.JWT_SECRET) {
+    throw new Error("JWT_SECRET manquant — définir dans .env.local");
+  }
+  return new TextEncoder().encode(process.env.JWT_SECRET);
+};
+const JWT_SECRET = getJwtSecret();
 const COOKIE = process.env.SESSION_COOKIE_NAME || "lpb_session";
 const VALID_ROLES = new Set(["admin", "restaurateur", "client"]);
 const DUMMY_HASH =
